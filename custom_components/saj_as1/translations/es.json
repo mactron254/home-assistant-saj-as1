@@ -1,0 +1,496 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Esta batería ya está configurada. Si la has vuelto a añadir con otra dirección, su entrada usa ahora la nueva.",
+      "unique_id_mismatch": "En esa dirección responde otra batería, así que no se ha cambiado nada. Si también quieres usar esa, añádela como una entrada nueva."
+    },
+    "error": {
+      "cannot_connect": "No se ha podido conectar. Comprueba que el AIO3 está encendido y que la dirección, el puerto y el ID de unidad son correctos. A veces deja de aceptar conexiones durante un minuto, así que inténtalo de nuevo antes de cambiar nada.",
+      "link_settings_in_use": "Otra integración usa esa dirección y ese puerto con otros ajustes de Modbus.",
+      "no_identity": "El equipo responde, pero no dice qué batería es. Puede pasar de vez en cuando, así que inténtalo de nuevo. Si se repite, comprueba el ID de unidad y que se trata del AIO3 de un SAJ AS1.",
+      "no_valid_answer": "El equipo responde, pero rechaza todos los registros del SAJ AS1. Comprueba el ID de unidad y que se trata del AIO3 de un SAJ AS1.",
+      "not_an_as1": "El equipo de esa dirección no es un SAJ AS1. Comprueba la dirección y el ID de unidad.",
+      "unknown": "Error inesperado"
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "host": "Dirección",
+          "port": "Puerto",
+          "unit_id": "ID de unidad"
+        },
+        "data_description": {
+          "host": "Dirección IP o nombre de red del stick WiFi AIO3.",
+          "port": "Puerto Modbus TCP. El AIO3 usa el 502.",
+          "unit_id": "ID de unidad Modbus del inversor. Normalmente es 1."
+        },
+        "description": "Cambia la forma de llegar a la batería, por ejemplo porque el AIO3 tiene otra dirección IP. Tiene que ser la misma batería. Se conservan sus entidades y su historial."
+      },
+      "user": {
+        "data": {
+          "host": "Dirección",
+          "port": "Puerto",
+          "unit_id": "ID de unidad"
+        },
+        "data_description": {
+          "host": "Dirección IP o nombre de red del stick WiFi AIO3. Asígnale una dirección fija en el router.",
+          "port": "Puerto Modbus TCP. El AIO3 usa el 502.",
+          "unit_id": "ID de unidad Modbus del inversor. Normalmente es 1."
+        },
+        "description": "Conecta con una batería SAJ AS1 a través de su stick WiFi AIO3. La comprobación previa puede tardar unos segundos."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "error": {
+        "name": "Error",
+        "state_attributes": {
+          "causes": {
+            "name": "Causas",
+            "state": {
+              "battery_controller_overcurrent": "Sobrecorriente en el controlador de la batería",
+              "battery_discharge": "Descarga de la batería",
+              "battery_input_short_circuit": "Cortocircuito en la entrada de la batería",
+              "battery_open_circuit": "Batería sin conexión (circuito abierto)",
+              "battery_voltage_high": "Tensión de la batería demasiado alta",
+              "bms": "Sistema de gestión de la batería (BMS)",
+              "bms_communication_lost": "Sin comunicación con la batería (BMS)",
+              "bus_soft_start_timeout": "El bus interno tarda demasiado en arrancar",
+              "bus_voltage_high": "Tensión del bus interno demasiado alta",
+              "bus_voltage_high_hardware": "Tensión del bus interno demasiado alta (protección por hardware)",
+              "bus_voltage_low": "Tensión del bus interno demasiado baja",
+              "controller_communication_lost": "Los controladores del inversor no se comunican",
+              "dc_injection": "Corriente continua en la salida a la red",
+              "dc_overcurrent": "Sobrecorriente en el lado de continua",
+              "display_clock": "Reloj de la placa de la pantalla",
+              "display_communication_lost": "La placa de la pantalla no se comunica con el inversor",
+              "display_memory": "Memoria de la placa de la pantalla",
+              "fan": "Ventilador",
+              "inverter_overcurrent": "Sobrecorriente en el inversor",
+              "inverter_overcurrent_hardware": "Sobrecorriente en el inversor (protección por hardware)",
+              "inverter_short_circuit": "Cortocircuito en el inversor",
+              "inverter_waveform": "Forma de onda del inversor",
+              "memory": "Memoria del inversor",
+              "module_ambient_temperature_high": "Módulo de batería: temperatura ambiente demasiado alta",
+              "module_charge_current_high": "Módulo de batería: corriente de carga demasiado alta",
+              "module_current_detection": "Módulo de batería: medida de corriente",
+              "module_discharge_current_high": "Módulo de batería: corriente de descarga demasiado alta",
+              "module_internal": "Módulo de batería: fallo interno",
+              "module_mosfet_detection": "Módulo de batería: comprobación de los transistores",
+              "module_mosfet_temperature_high": "Módulo de batería: temperatura de los transistores demasiado alta",
+              "module_short_circuit": "Módulo de batería: cortocircuito",
+              "module_temperature_detection": "Módulo de batería: medida de temperatura",
+              "module_temperature_high": "Módulo de batería: temperatura demasiado alta",
+              "module_temperature_low": "Módulo de batería: temperatura demasiado baja",
+              "module_voltage_detection": "Módulo de batería: medida de tensión",
+              "module_voltage_high": "Módulo de batería: tensión demasiado alta",
+              "module_voltage_low": "Módulo de batería: tensión demasiado baja",
+              "output_terminal": "Conexión incorrecta en la salida",
+              "overload": "Sobrecarga",
+              "relay": "Relé",
+              "sync_pulse": "Pulso de sincronización",
+              "temperature_high": "Temperatura del inversor demasiado alta",
+              "temperature_low": "Temperatura del inversor demasiado baja"
+            }
+          }
+        }
+      },
+      "warning": {
+        "name": "Advertencia",
+        "state_attributes": {
+          "causes": {
+            "name": "Causas",
+            "state": {
+              "battery_charge_current_high": "Corriente de carga de la batería alta",
+              "battery_charge_low": "Poca carga en la batería",
+              "battery_charge_temperature_high": "Temperatura de la batería alta al cargar",
+              "battery_discharge_current_high": "Corriente de descarga de la batería alta",
+              "battery_discharge_temperature_high": "Temperatura de la batería alta al descargar",
+              "battery_voltage_high": "Tensión de la batería alta",
+              "battery_voltage_low": "Tensión de la batería baja",
+              "bms_communication_lost": "Sin comunicación con la batería (BMS)",
+              "bms_voltage_low": "Tensión de la batería baja, según su BMS",
+              "can_communication_lost": "Sin comunicación CAN",
+              "cell_voltage_high": "Tensión de una celda de la batería alta",
+              "cell_voltage_low": "Tensión de una celda de la batería baja",
+              "drm0": "Orden remota de desconexión (DRM0)",
+              "grid_frequency_high": "Frecuencia de la red demasiado alta",
+              "grid_frequency_low": "Frecuencia de la red demasiado baja",
+              "grid_frequency_mismatch": "Los controladores miden frecuencias de red distintas",
+              "grid_lost": "Sin red eléctrica",
+              "grid_voltage_high": "Tensión de la red demasiado alta",
+              "grid_voltage_high_10_min": "Tensión media de la red demasiado alta durante 10 minutos",
+              "grid_voltage_low": "Tensión de la red demasiado baja",
+              "grid_voltage_mismatch": "Los controladores miden tensiones de red distintas",
+              "ground_lost": "Sin conexión a tierra",
+              "live_neutral_wrong": "Fase y neutro mal conectados",
+              "meter_communication_lost": "Sin comunicación con el medidor",
+              "module_ambient_temperature_high": "Módulo de batería: temperatura ambiente alta",
+              "module_charge_current_high": "Módulo de batería: corriente de carga alta",
+              "module_discharge_current_high": "Módulo de batería: corriente de descarga alta",
+              "module_internal": "Módulo de batería: fallo interno",
+              "module_mosfet_temperature_high": "Módulo de batería: temperatura de los transistores alta",
+              "module_short_circuit": "Módulo de batería: cortocircuito",
+              "module_temperature_high": "Módulo de batería: temperatura alta",
+              "module_temperature_low": "Módulo de batería: temperatura baja",
+              "module_voltage_high": "Módulo de batería: tensión alta",
+              "module_voltage_low": "Módulo de batería: tensión baja",
+              "overload": "Sobrecarga"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "user_mode": {
+        "name": "Modo de la batería",
+        "state": {
+          "backup": "Reserva",
+          "manual": "Mantenimiento manual",
+          "self_use": "Autoconsumo",
+          "time_of_use": "Por horario"
+        }
+      }
+    },
+    "sensor": {
+      "battery_charge_power": {
+        "name": "Potencia de carga de la batería"
+      },
+      "battery_count": {
+        "name": "Módulos de batería"
+      },
+      "battery_current": {
+        "name": "Corriente de la batería"
+      },
+      "battery_cycles": {
+        "name": "Ciclos de la batería"
+      },
+      "battery_discharge_power": {
+        "name": "Potencia de descarga de la batería"
+      },
+      "battery_power": {
+        "name": "Potencia de la batería"
+      },
+      "battery_soc": {
+        "name": "Estado de carga de la batería"
+      },
+      "battery_soh": {
+        "name": "Estado de salud de la batería"
+      },
+      "battery_state": {
+        "name": "Estado de la batería",
+        "state": {
+          "charging": "Cargando",
+          "discharging": "Descargando",
+          "idle": "En reposo"
+        }
+      },
+      "battery_temperature": {
+        "name": "Temperatura de la batería"
+      },
+      "battery_to_load_power": {
+        "name": "Potencia de batería a consumo"
+      },
+      "battery_voltage": {
+        "name": "Tensión de la batería"
+      },
+      "charge_power_percent": {
+        "name": "Límite de potencia de carga"
+      },
+      "charge_time_left": {
+        "name": "Tiempo restante de carga"
+      },
+      "discharge_power_percent": {
+        "name": "Límite de potencia de descarga"
+      },
+      "discharge_time_left": {
+        "name": "Tiempo restante de descarga"
+      },
+      "grid_current": {
+        "name": "Corriente de la red"
+      },
+      "grid_export_power": {
+        "name": "Potencia exportada a la red"
+      },
+      "grid_frequency": {
+        "name": "Frecuencia de la red"
+      },
+      "grid_import_power": {
+        "name": "Potencia importada de la red"
+      },
+      "grid_power": {
+        "name": "Potencia de la red"
+      },
+      "grid_to_load_power": {
+        "name": "Potencia de red a consumo"
+      },
+      "grid_voltage": {
+        "name": "Tensión de la red"
+      },
+      "load_power": {
+        "name": "Potencia de consumo"
+      },
+      "pv_power": {
+        "name": "Potencia solar"
+      },
+      "pv_to_grid_power": {
+        "name": "Potencia de solar a red"
+      },
+      "radiator_temperature": {
+        "name": "Temperatura del disipador"
+      },
+      "today_battery_charge_energy": {
+        "name": "Energía cargada en la batería hoy"
+      },
+      "today_battery_discharge_energy": {
+        "name": "Energía descargada de la batería hoy"
+      },
+      "today_grid_export_energy": {
+        "name": "Energía exportada a la red hoy"
+      },
+      "today_grid_import_energy": {
+        "name": "Energía importada de la red hoy"
+      },
+      "today_load_energy": {
+        "name": "Energía consumida hoy"
+      },
+      "today_pv_energy": {
+        "name": "Energía solar hoy"
+      },
+      "total_battery_charge_energy": {
+        "name": "Energía total cargada en la batería"
+      },
+      "total_battery_discharge_energy": {
+        "name": "Energía total descargada de la batería"
+      },
+      "total_grid_consumption_energy": {
+        "name": "Energía total consumida de la red (parcial)"
+      },
+      "total_grid_export_energy": {
+        "name": "Energía total exportada a la red"
+      },
+      "total_grid_import_energy": {
+        "name": "Energía total importada de la red"
+      },
+      "total_load_energy": {
+        "name": "Energía total consumida"
+      },
+      "total_pv_energy": {
+        "name": "Energía solar total"
+      },
+      "user_mode": {
+        "name": "Modo de usuario",
+        "state": {
+          "backup": "Reserva",
+          "manual": "Manual",
+          "self_use": "Autoconsumo",
+          "time_of_use": "Por horario"
+        }
+      },
+      "working_mode": {
+        "name": "Modo de trabajo",
+        "state": {
+          "debug": "Depuración",
+          "fault": "Fallo",
+          "initializing": "Iniciando",
+          "off_grid": "Sin red",
+          "on_grid_with_load": "Con red y consumo",
+          "reset": "Reiniciando",
+          "running": "En funcionamiento",
+          "self_check": "Autocomprobación",
+          "update": "Actualizando",
+          "waiting": "En espera"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "battery_not_found": {
+      "message": "No se encuentra esa batería SAJ AS1. Comprueba que la integración está configurada y que has elegido la batería correcta."
+    },
+    "change_interrupted": {
+      "message": "La batería ha dejado de responder y el cambio puede haber quedado a medias. Revisa los ajustes dentro de un minuto y vuelve a intentarlo."
+    },
+    "change_not_confirmed": {
+      "message": "La batería ha recibido el cambio, pero no lo ha guardado entero. Revisa los ajustes y vuelve a intentarlo."
+    },
+    "change_not_started": {
+      "message": "No se ha podido hablar con la batería, así que no se ha cambiado nada. Inténtalo de nuevo dentro de un minuto."
+    },
+    "change_rejected": {
+      "message": "La batería ha rechazado el cambio y puede haber quedado a medias. Revisa los ajustes y vuelve a intentarlo."
+    },
+    "changed_meanwhile": {
+      "message": "La batería ha cambiado mientras editabas, quizá desde la aplicación de SAJ, y no se ha guardado nada. Pulsa Descartar para ver lo que tiene ahora, o Guardar otra vez para dejar lo que ves aquí."
+    },
+    "charge_and_discharge_overlap": {
+      "message": "La franja de carga {charge} y la de descarga {discharge} se pisan. La batería no puede cargar y descargar a la vez."
+    },
+    "charge_slot_days": {
+      "message": "La franja de carga {slot} necesita al menos un día."
+    },
+    "charge_slot_power": {
+      "message": "La potencia de la franja de carga {slot} tiene que estar entre 0 y 3000 W."
+    },
+    "charge_slot_times": {
+      "message": "La franja de carga {slot} necesita una hora de inicio y una de fin posterior, el mismo día. Si tiene que pasar de medianoche, usa dos franjas."
+    },
+    "charge_slots_overlap": {
+      "message": "Las franjas de carga {slot} y {other} se pisan. No pueden coincidir a ninguna hora del mismo día."
+    },
+    "communication_error": {
+      "message": "No se ha podido leer la batería: {error}"
+    },
+    "discharge_slot_days": {
+      "message": "La franja de descarga {slot} necesita al menos un día."
+    },
+    "discharge_slot_power": {
+      "message": "La potencia de la franja de descarga {slot} tiene que estar entre 0 y 3000 W."
+    },
+    "discharge_slot_times": {
+      "message": "La franja de descarga {slot} necesita una hora de inicio y una de fin posterior, el mismo día. Si tiene que pasar de medianoche, usa dos franjas."
+    },
+    "discharge_slots_overlap": {
+      "message": "Las franjas de descarga {slot} y {other} se pisan. No pueden coincidir a ninguna hora del mismo día."
+    },
+    "link_settings_in_use": {
+      "message": "Otra integración usa la misma dirección y el mismo puerto con otros ajustes de Modbus: {error}"
+    },
+    "mode_not_available": {
+      "message": "Ese modo no se puede poner desde aquí. Elige Autoconsumo, Por horario o Reserva."
+    },
+    "no_valid_answer": {
+      "message": "El equipo responde, pero rechaza todos los registros del SAJ AS1."
+    },
+    "settings_not_read": {
+      "message": "Ahora mismo no se conocen los ajustes de la batería. Inténtalo de nuevo dentro de un minuto."
+    },
+    "several_batteries": {
+      "message": "Hay varias baterías SAJ AS1. Elige cuál quieres usar."
+    },
+    "slots_not_readable": {
+      "message": "Esta batería no deja leer sus franjas, así que no se pueden ver ni cambiar. El modo sí."
+    },
+    "wrong_device": {
+      "message": "En esta dirección responde otro equipo, no la batería de esta entrada. Si la batería tiene una dirección nueva, reconfigura la entrada."
+    }
+  },
+  "issues": {
+    "legacy_integration": {
+      "description": "La integración anterior, SAJ AS1 Modbus, también está leyendo esta batería con su entrada «{legacy_title}». El AIO3 no lleva bien dos conexiones, así que ambas pueden perder lecturas.\n\nPara solucionarlo:\n\n1. Ve a **Configuración > Dispositivos y servicios** y abre **SAJ AS1 Modbus**.\n2. Abre el menú de «{legacy_title}» y selecciona **Deshabilitar**. Su historial se conserva.\n\nEste aviso se cierra solo cuando la integración anterior deja de funcionar.",
+      "title": "Dos integraciones están leyendo la misma batería"
+    }
+  },
+  "selector": {
+    "slot": {
+      "fields": {
+        "slot": {
+          "name": "Franja",
+          "description": "Número de la franja, del 1 al 7."
+        },
+        "start": {
+          "name": "Inicio",
+          "description": "Cuándo empieza la franja."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Cuándo termina, más tarde el mismo día. Lo más tarde es 23:59."
+        },
+        "days": {
+          "name": "Días",
+          "description": "Días de la semana."
+        },
+        "power": {
+          "name": "Potencia",
+          "description": "Hasta 3000 W, en pasos de 30 W."
+        }
+      }
+    },
+    "slot_type": {
+      "options": {
+        "charge": "Carga",
+        "discharge": "Descarga"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Lunes",
+        "tue": "Martes",
+        "wed": "Miércoles",
+        "thu": "Jueves",
+        "fri": "Viernes",
+        "sat": "Sábado",
+        "sun": "Domingo"
+      }
+    }
+  },
+  "services": {
+    "get_slots": {
+      "name": "Consultar las franjas",
+      "description": "Devuelve el modo de la batería y las franjas en uso, según la última lectura, que es de hace unos minutos como mucho.",
+      "fields": {
+        "device_id": {
+          "name": "Batería",
+          "description": "Solo hace falta si tienes más de una."
+        }
+      }
+    },
+    "set_slot": {
+      "name": "Cambiar una franja",
+      "description": "Cambia una franja de carga o de descarga de la batería. Lo que no rellenes se queda como está. La batería solo sigue sus franjas en el modo Por horario, y esta acción no cambia el modo.",
+      "fields": {
+        "device_id": {
+          "name": "Batería",
+          "description": "Solo hace falta si tienes más de una."
+        },
+        "type": {
+          "name": "Tipo",
+          "description": "Si la batería carga o descarga durante la franja."
+        },
+        "slot": {
+          "name": "Franja",
+          "description": "Número de la franja, del 1 al 7."
+        },
+        "enabled": {
+          "name": "En uso",
+          "description": "Activado para usar la franja, desactivado para quitarla. La batería recuerda las horas de una franja quitada."
+        },
+        "start": {
+          "name": "Inicio",
+          "description": "Cuándo empieza la franja."
+        },
+        "end": {
+          "name": "Fin",
+          "description": "Cuándo termina, más tarde el mismo día. Lo más tarde es 23:59."
+        },
+        "days": {
+          "name": "Días",
+          "description": "Días de la semana."
+        },
+        "power": {
+          "name": "Potencia",
+          "description": "Hasta 3000 W. La batería la guarda en pasos de 30 W."
+        }
+      }
+    },
+    "set_slots": {
+      "name": "Reemplazar las franjas",
+      "description": "Deja la batería con estas franjas y ninguna más. La batería solo sigue sus franjas en el modo Por horario, y esta acción no cambia el modo.",
+      "fields": {
+        "device_id": {
+          "name": "Batería",
+          "description": "Solo hace falta si tienes más de una."
+        },
+        "charge": {
+          "name": "Franjas de carga",
+          "description": "Todas las franjas de carga, hasta 7. Una lista vacía las quita todas. Si no la pones, se quedan como están."
+        },
+        "discharge": {
+          "name": "Franjas de descarga",
+          "description": "Todas las franjas de descarga, hasta 7. Una lista vacía las quita todas. Si no la pones, se quedan como están."
+        }
+      }
+    }
+  }
+}

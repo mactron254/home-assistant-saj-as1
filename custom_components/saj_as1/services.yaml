@@ -1,0 +1,87 @@
+set_slot:
+  fields:
+    device_id: &battery
+      selector:
+        device:
+          integration: saj_as1
+    type:
+      required: true
+      default: charge
+      selector:
+        select:
+          translation_key: slot_type
+          options:
+            - charge
+            - discharge
+    slot:
+      required: true
+      default: 1
+      selector: &slot_number
+        number:
+          min: 1
+          max: 7
+          mode: box
+    enabled:
+      selector:
+        boolean:
+    start:
+      selector:
+        time:
+    end:
+      selector:
+        time:
+    days:
+      selector: &days
+        select:
+          multiple: true
+          translation_key: weekday
+          options:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun
+    power:
+      selector: &power
+        number:
+          min: 0
+          max: 3000
+          step: 30
+          unit_of_measurement: W
+
+set_slots:
+  fields:
+    device_id: *battery
+    charge:
+      selector: &slots
+        object:
+          multiple: true
+          translation_key: slot
+          label_field: slot
+          description_field: start
+          fields:
+            slot:
+              required: true
+              selector: *slot_number
+            start:
+              required: true
+              selector:
+                time:
+            end:
+              required: true
+              selector:
+                time:
+            days:
+              required: true
+              selector: *days
+            power:
+              required: true
+              selector: *power
+    discharge:
+      selector: *slots
+
+get_slots:
+  fields:
+    device_id: *battery

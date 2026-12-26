@@ -1,0 +1,71 @@
+[
+  {
+    "about": "two slots that do not touch",
+    "charge": [{"slot": 1, "start": "01:00", "end": "05:00", "days": ["mon"], "power": 3000}],
+    "discharge": [{"slot": 1, "start": "19:00", "end": "22:00", "days": ["mon"], "power": 0}],
+    "wrong": null
+  },
+  {
+    "about": "one starts when the other ends",
+    "charge": [{"slot": 1, "start": "01:00", "end": "05:00", "days": ["mon"], "power": 300}],
+    "discharge": [{"slot": 1, "start": "05:00", "end": "06:00", "days": ["mon"], "power": 300}],
+    "wrong": null
+  },
+  {
+    "about": "the same hours on other days",
+    "charge": [
+      {"slot": 1, "start": "01:00", "end": "05:00", "days": ["mon", "tue"], "power": 300},
+      {"slot": 2, "start": "01:00", "end": "05:00", "days": ["wed", "sun"], "power": 300}
+    ],
+    "discharge": [],
+    "wrong": null
+  },
+  {
+    "about": "the whole day",
+    "charge": [{"slot": 7, "start": "00:00", "end": "23:59", "days": ["sun"], "power": 30}],
+    "discharge": [],
+    "wrong": null
+  },
+  {
+    "about": "it ends when it starts",
+    "charge": [{"slot": 3, "start": "01:00", "end": "01:00", "days": ["mon"], "power": 300}],
+    "discharge": [],
+    "wrong": "times"
+  },
+  {
+    "about": "it crosses midnight",
+    "charge": [],
+    "discharge": [{"slot": 1, "start": "23:00", "end": "02:00", "days": ["mon"], "power": 300}],
+    "wrong": "times"
+  },
+  {
+    "about": "no days",
+    "charge": [{"slot": 1, "start": "01:00", "end": "02:00", "days": [], "power": 300}],
+    "discharge": [],
+    "wrong": "days"
+  },
+  {
+    "about": "two of charge at the same time",
+    "charge": [
+      {"slot": 1, "start": "01:00", "end": "05:00", "days": ["mon", "sat"], "power": 300},
+      {"slot": 4, "start": "04:59", "end": "06:00", "days": ["sat"], "power": 300}
+    ],
+    "discharge": [],
+    "wrong": "overlap"
+  },
+  {
+    "about": "one inside another",
+    "charge": [],
+    "discharge": [
+      {"slot": 1, "start": "10:00", "end": "20:00", "days": ["fri"], "power": 300},
+      {"slot": 2, "start": "12:00", "end": "13:00", "days": ["fri"], "power": 300}
+    ],
+    "wrong": "overlap"
+  },
+  {
+    "about": "charge and discharge at the same time",
+    "charge": [{"slot": 1, "start": "01:00", "end": "05:00", "days": ["thu"], "power": 300}],
+    "discharge": [{"slot": 1, "start": "04:00", "end": "06:00", "days": ["thu"], "power": 300}],
+    "wrong": "overlap"
+  }
+]

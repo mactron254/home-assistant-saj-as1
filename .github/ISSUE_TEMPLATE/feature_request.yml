@@ -1,0 +1,17 @@
+name: Proponer una mejora
+description: Algo que te gustaría que hiciera la integración. You can also write in English.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Qué quieres conseguir
+      description: Cuenta para qué lo necesitas, no solo cómo lo harías.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Fichero de diagnósticos
+      description: |
+        Solo si pides un dato nuevo o es para un equipo que la integración no reconoce. Se descarga en **Configuración > Dispositivos y servicios > SAJ AS1**, en el menú de la entrada.

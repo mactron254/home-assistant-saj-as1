@@ -1,0 +1,496 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This battery is already configured. If you have added it again with another address, its entry now uses the new one.",
+      "unique_id_mismatch": "Another battery answers at that address, so nothing has been changed. To use that one too, add it as a new entry."
+    },
+    "error": {
+      "cannot_connect": "Could not connect. Check that the AIO3 is on and that the host, port and unit ID are right. It sometimes stops accepting connections for about a minute, so try again before changing anything.",
+      "link_settings_in_use": "Another integration is using that host and port with different Modbus settings.",
+      "no_identity": "The device answers, but does not say which battery it is. This can happen now and then, so try again. If it keeps happening, check the unit ID and that this is the AIO3 of a SAJ AS1.",
+      "no_valid_answer": "The device answers, but rejects every SAJ AS1 register. Check the unit ID and that this is the AIO3 of a SAJ AS1.",
+      "not_an_as1": "The device at that address is not a SAJ AS1. Check the host and the unit ID.",
+      "unknown": "Unexpected error"
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "The IP address or host name of the AIO3 WiFi stick.",
+          "port": "The Modbus TCP port. The AIO3 uses 502.",
+          "unit_id": "The Modbus unit ID of the inverter. Usually 1."
+        },
+        "description": "Change how the battery is reached, for example because the AIO3 has a new IP address. It has to be the same battery. Its entities and history are kept."
+      },
+      "user": {
+        "data": {
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "host": "The IP address or host name of the AIO3 WiFi stick. Give it a fixed address in your router.",
+          "port": "The Modbus TCP port. The AIO3 uses 502.",
+          "unit_id": "The Modbus unit ID of the inverter. Usually 1."
+        },
+        "description": "Connect to a SAJ AS1 battery through its AIO3 WiFi stick. The check before saving can take a few seconds."
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "error": {
+        "name": "Error",
+        "state_attributes": {
+          "causes": {
+            "name": "Causes",
+            "state": {
+              "battery_controller_overcurrent": "Overcurrent in the battery controller",
+              "battery_discharge": "Battery discharge",
+              "battery_input_short_circuit": "Short circuit in the battery input",
+              "battery_open_circuit": "Battery not connected (open circuit)",
+              "battery_voltage_high": "Battery voltage too high",
+              "bms": "Battery management system (BMS)",
+              "bms_communication_lost": "No communication with the battery (BMS)",
+              "bus_soft_start_timeout": "The internal bus takes too long to start",
+              "bus_voltage_high": "Internal bus voltage too high",
+              "bus_voltage_high_hardware": "Internal bus voltage too high (hardware protection)",
+              "bus_voltage_low": "Internal bus voltage too low",
+              "controller_communication_lost": "The controllers of the inverter do not communicate",
+              "dc_injection": "Direct current in the grid output",
+              "dc_overcurrent": "Overcurrent on the DC side",
+              "display_clock": "Clock of the display board",
+              "display_communication_lost": "The display board does not communicate with the inverter",
+              "display_memory": "Memory of the display board",
+              "fan": "Fan",
+              "inverter_overcurrent": "Overcurrent in the inverter",
+              "inverter_overcurrent_hardware": "Overcurrent in the inverter (hardware protection)",
+              "inverter_short_circuit": "Short circuit in the inverter",
+              "inverter_waveform": "Inverter waveform",
+              "memory": "Inverter memory",
+              "module_ambient_temperature_high": "Battery module: ambient temperature too high",
+              "module_charge_current_high": "Battery module: charge current too high",
+              "module_current_detection": "Battery module: current measurement",
+              "module_discharge_current_high": "Battery module: discharge current too high",
+              "module_internal": "Battery module: internal fault",
+              "module_mosfet_detection": "Battery module: transistor check",
+              "module_mosfet_temperature_high": "Battery module: transistor temperature too high",
+              "module_short_circuit": "Battery module: short circuit",
+              "module_temperature_detection": "Battery module: temperature measurement",
+              "module_temperature_high": "Battery module: temperature too high",
+              "module_temperature_low": "Battery module: temperature too low",
+              "module_voltage_detection": "Battery module: voltage measurement",
+              "module_voltage_high": "Battery module: voltage too high",
+              "module_voltage_low": "Battery module: voltage too low",
+              "output_terminal": "Wrong connection in the output",
+              "overload": "Overload",
+              "relay": "Relay",
+              "sync_pulse": "Synchronization pulse",
+              "temperature_high": "Inverter temperature too high",
+              "temperature_low": "Inverter temperature too low"
+            }
+          }
+        }
+      },
+      "warning": {
+        "name": "Warning",
+        "state_attributes": {
+          "causes": {
+            "name": "Causes",
+            "state": {
+              "battery_charge_current_high": "Battery charge current high",
+              "battery_charge_low": "Battery charge low",
+              "battery_charge_temperature_high": "Battery temperature high while charging",
+              "battery_discharge_current_high": "Battery discharge current high",
+              "battery_discharge_temperature_high": "Battery temperature high while discharging",
+              "battery_voltage_high": "Battery voltage high",
+              "battery_voltage_low": "Battery voltage low",
+              "bms_communication_lost": "No communication with the battery (BMS)",
+              "bms_voltage_low": "Battery voltage low, according to its BMS",
+              "can_communication_lost": "No CAN communication",
+              "cell_voltage_high": "Battery cell voltage high",
+              "cell_voltage_low": "Battery cell voltage low",
+              "drm0": "Remote disconnection request (DRM0)",
+              "grid_frequency_high": "Grid frequency too high",
+              "grid_frequency_low": "Grid frequency too low",
+              "grid_frequency_mismatch": "The controllers measure different grid frequencies",
+              "grid_lost": "No grid",
+              "grid_voltage_high": "Grid voltage too high",
+              "grid_voltage_high_10_min": "Average grid voltage too high for 10 minutes",
+              "grid_voltage_low": "Grid voltage too low",
+              "grid_voltage_mismatch": "The controllers measure different grid voltages",
+              "ground_lost": "No ground connection",
+              "live_neutral_wrong": "Live and neutral wrongly connected",
+              "meter_communication_lost": "No communication with the meter",
+              "module_ambient_temperature_high": "Battery module: ambient temperature high",
+              "module_charge_current_high": "Battery module: charge current high",
+              "module_discharge_current_high": "Battery module: discharge current high",
+              "module_internal": "Battery module: internal fault",
+              "module_mosfet_temperature_high": "Battery module: transistor temperature high",
+              "module_short_circuit": "Battery module: short circuit",
+              "module_temperature_high": "Battery module: temperature high",
+              "module_temperature_low": "Battery module: temperature low",
+              "module_voltage_high": "Battery module: voltage high",
+              "module_voltage_low": "Battery module: voltage low",
+              "overload": "Overload"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "user_mode": {
+        "name": "Battery mode",
+        "state": {
+          "backup": "Backup",
+          "manual": "Manual maintenance",
+          "self_use": "Self-use",
+          "time_of_use": "Time of use"
+        }
+      }
+    },
+    "sensor": {
+      "battery_charge_power": {
+        "name": "Battery charge power"
+      },
+      "battery_count": {
+        "name": "Battery modules"
+      },
+      "battery_current": {
+        "name": "Battery current"
+      },
+      "battery_cycles": {
+        "name": "Battery cycles"
+      },
+      "battery_discharge_power": {
+        "name": "Battery discharge power"
+      },
+      "battery_power": {
+        "name": "Battery power"
+      },
+      "battery_soc": {
+        "name": "Battery state of charge"
+      },
+      "battery_soh": {
+        "name": "Battery state of health"
+      },
+      "battery_state": {
+        "name": "Battery state",
+        "state": {
+          "charging": "Charging",
+          "discharging": "Discharging",
+          "idle": "Idle"
+        }
+      },
+      "battery_temperature": {
+        "name": "Battery temperature"
+      },
+      "battery_to_load_power": {
+        "name": "Battery to load power"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "charge_power_percent": {
+        "name": "Charge power limit"
+      },
+      "charge_time_left": {
+        "name": "Charging time left"
+      },
+      "discharge_power_percent": {
+        "name": "Discharge power limit"
+      },
+      "discharge_time_left": {
+        "name": "Discharging time left"
+      },
+      "grid_current": {
+        "name": "Grid current"
+      },
+      "grid_export_power": {
+        "name": "Grid export power"
+      },
+      "grid_frequency": {
+        "name": "Grid frequency"
+      },
+      "grid_import_power": {
+        "name": "Grid import power"
+      },
+      "grid_power": {
+        "name": "Grid power"
+      },
+      "grid_to_load_power": {
+        "name": "Grid to load power"
+      },
+      "grid_voltage": {
+        "name": "Grid voltage"
+      },
+      "load_power": {
+        "name": "Load power"
+      },
+      "pv_power": {
+        "name": "Solar power"
+      },
+      "pv_to_grid_power": {
+        "name": "Solar to grid power"
+      },
+      "radiator_temperature": {
+        "name": "Heat sink temperature"
+      },
+      "today_battery_charge_energy": {
+        "name": "Battery charge energy today"
+      },
+      "today_battery_discharge_energy": {
+        "name": "Battery discharge energy today"
+      },
+      "today_grid_export_energy": {
+        "name": "Grid export energy today"
+      },
+      "today_grid_import_energy": {
+        "name": "Grid import energy today"
+      },
+      "today_load_energy": {
+        "name": "Load energy today"
+      },
+      "today_pv_energy": {
+        "name": "Solar energy today"
+      },
+      "total_battery_charge_energy": {
+        "name": "Total battery charge energy"
+      },
+      "total_battery_discharge_energy": {
+        "name": "Total battery discharge energy"
+      },
+      "total_grid_consumption_energy": {
+        "name": "Total grid consumption energy (partial)"
+      },
+      "total_grid_export_energy": {
+        "name": "Total grid export energy"
+      },
+      "total_grid_import_energy": {
+        "name": "Total grid import energy"
+      },
+      "total_load_energy": {
+        "name": "Total load energy"
+      },
+      "total_pv_energy": {
+        "name": "Total solar energy"
+      },
+      "user_mode": {
+        "name": "User mode",
+        "state": {
+          "backup": "Backup",
+          "manual": "Manual",
+          "self_use": "Self-use",
+          "time_of_use": "Time of use"
+        }
+      },
+      "working_mode": {
+        "name": "Working mode",
+        "state": {
+          "debug": "Debugging",
+          "fault": "Fault",
+          "initializing": "Initializing",
+          "off_grid": "Off-grid",
+          "on_grid_with_load": "On grid with load",
+          "reset": "Resetting",
+          "running": "Running",
+          "self_check": "Self-check",
+          "update": "Updating",
+          "waiting": "Waiting"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "battery_not_found": {
+      "message": "There is no SAJ AS1 battery here. Check that the integration is set up and that the right battery is chosen."
+    },
+    "change_interrupted": {
+      "message": "The battery stopped answering, and the change may be unfinished. Check the settings in a minute and try again."
+    },
+    "change_not_confirmed": {
+      "message": "The battery got the change but has not kept it all. Check the settings and try again."
+    },
+    "change_not_started": {
+      "message": "The battery could not be reached, so nothing has been changed. Try again in a minute."
+    },
+    "change_rejected": {
+      "message": "The battery has rejected the change, and it may be unfinished. Check the settings and try again."
+    },
+    "changed_meanwhile": {
+      "message": "The battery has changed while you were editing, perhaps from SAJ's app, so nothing has been saved. Discard to see what it has now, or save again to replace it with what you see here."
+    },
+    "charge_and_discharge_overlap": {
+      "message": "Charge slot {charge} and discharge slot {discharge} overlap. The battery cannot charge and discharge at the same time."
+    },
+    "charge_slot_days": {
+      "message": "Charge slot {slot} needs at least one day."
+    },
+    "charge_slot_power": {
+      "message": "The power of charge slot {slot} has to be between 0 and 3000 W."
+    },
+    "charge_slot_times": {
+      "message": "Charge slot {slot} needs a start and a later end on the same day. For a slot that crosses midnight, use two."
+    },
+    "charge_slots_overlap": {
+      "message": "Charge slots {slot} and {other} overlap. They cannot share any time on the same day."
+    },
+    "communication_error": {
+      "message": "Could not read the battery: {error}"
+    },
+    "discharge_slot_days": {
+      "message": "Discharge slot {slot} needs at least one day."
+    },
+    "discharge_slot_power": {
+      "message": "The power of discharge slot {slot} has to be between 0 and 3000 W."
+    },
+    "discharge_slot_times": {
+      "message": "Discharge slot {slot} needs a start and a later end on the same day. For a slot that crosses midnight, use two."
+    },
+    "discharge_slots_overlap": {
+      "message": "Discharge slots {slot} and {other} overlap. They cannot share any time on the same day."
+    },
+    "link_settings_in_use": {
+      "message": "Another integration is using the same host and port with different Modbus settings: {error}"
+    },
+    "mode_not_available": {
+      "message": "The battery cannot be put in that mode from here. Choose self-use, time of use or backup."
+    },
+    "no_valid_answer": {
+      "message": "The device answers, but rejects every SAJ AS1 register."
+    },
+    "settings_not_read": {
+      "message": "The settings of the battery are not available right now. Try again in a minute."
+    },
+    "several_batteries": {
+      "message": "There are several SAJ AS1 batteries. Choose which one to use."
+    },
+    "slots_not_readable": {
+      "message": "This battery does not let its slots be read, so they can be neither shown nor changed. The mode can."
+    },
+    "wrong_device": {
+      "message": "Another device answers at this address, not the battery of this entry. If the battery has a new address, reconfigure the entry."
+    }
+  },
+  "issues": {
+    "legacy_integration": {
+      "description": "The earlier integration, SAJ AS1 Modbus, is also reading this battery through its entry \"{legacy_title}\". The AIO3 does not cope well with two connections, so both may lose readings.\n\nTo fix it:\n\n1. Go to **Settings > Devices & services** and open **SAJ AS1 Modbus**.\n2. Open the menu of \"{legacy_title}\" and select **Disable**. Its history is kept.\n\nThis issue closes by itself when the earlier integration stops.",
+      "title": "Two integrations are reading the same battery"
+    }
+  },
+  "selector": {
+    "slot": {
+      "fields": {
+        "slot": {
+          "name": "Slot",
+          "description": "Number of the slot, from 1 to 7."
+        },
+        "start": {
+          "name": "Start",
+          "description": "When the slot starts."
+        },
+        "end": {
+          "name": "End",
+          "description": "When it ends, later on the same day. The latest is 23:59."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Days of the week."
+        },
+        "power": {
+          "name": "Power",
+          "description": "Up to 3000 W, in steps of 30 W."
+        }
+      }
+    },
+    "slot_type": {
+      "options": {
+        "charge": "Charge",
+        "discharge": "Discharge"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "services": {
+    "get_slots": {
+      "name": "Get the slots",
+      "description": "Returns the mode of the battery and the slots in use, as they were in the last reading, at most a few minutes ago.",
+      "fields": {
+        "device_id": {
+          "name": "Battery",
+          "description": "Only needed if you have more than one."
+        }
+      }
+    },
+    "set_slot": {
+      "name": "Change a slot",
+      "description": "Changes a charge or discharge slot of the battery. What you do not fill in stays as it is. The battery only follows its slots in the time of use mode, which this action does not change.",
+      "fields": {
+        "device_id": {
+          "name": "Battery",
+          "description": "Only needed if you have more than one."
+        },
+        "type": {
+          "name": "Type",
+          "description": "Whether the battery charges or discharges during the slot."
+        },
+        "slot": {
+          "name": "Slot",
+          "description": "Number of the slot, from 1 to 7."
+        },
+        "enabled": {
+          "name": "In use",
+          "description": "On to use the slot, off to remove it. The battery remembers the hours of a slot that is removed."
+        },
+        "start": {
+          "name": "Start",
+          "description": "When the slot starts."
+        },
+        "end": {
+          "name": "End",
+          "description": "When it ends, later on the same day. The latest is 23:59."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Days of the week."
+        },
+        "power": {
+          "name": "Power",
+          "description": "Up to 3000 W. The battery stores it in steps of 30 W."
+        }
+      }
+    },
+    "set_slots": {
+      "name": "Replace the slots",
+      "description": "Leaves the battery with these slots and no others. The battery only follows its slots in the time of use mode, which this action does not change.",
+      "fields": {
+        "device_id": {
+          "name": "Battery",
+          "description": "Only needed if you have more than one."
+        },
+        "charge": {
+          "name": "Charge slots",
+          "description": "All the charge slots, up to 7. An empty list removes them all. If you leave it out, they stay as they are."
+        },
+        "discharge": {
+          "name": "Discharge slots",
+          "description": "All the discharge slots, up to 7. An empty list removes them all. If you leave it out, they stay as they are."
+        }
+      }
+    }
+  }
+}

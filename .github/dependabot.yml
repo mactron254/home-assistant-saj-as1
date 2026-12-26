@@ -1,0 +1,13 @@
+version: 2
+updates:
+  # Only the actions. The Python packages have to move together with Home Assistant, and
+  # "Newest Home Assistant" is what says if a new version works.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

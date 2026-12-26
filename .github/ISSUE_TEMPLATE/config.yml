@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Problemas frecuentes
+    url: https://github.com/mactron254/home-assistant-saj-as1#problemas-frecuentes
+    about: Mira antes si lo que te pasa ya tiene solución en la documentación.

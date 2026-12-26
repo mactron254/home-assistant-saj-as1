@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Results of tests and checks
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# What a real battery or a real Home Assistant leaves behind. It can hold serial numbers,
+# addresses and readings, so it must never be published.
+config_entry-*.json
+device-*.json
+*.log
+*.log.*
+*.pcap
+*.pcapng
+*.db
+*.db-*
+.storage/
+secrets.yaml
+.env
+.env.*
+
+# Editors, tools and systems
+.DS_Store
+.idea/
+.vscode/
+.claude/
+graphify-out/

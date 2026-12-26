@@ -1,0 +1,535 @@
+{"type": "run", "note": "Synthetic register values. t is seconds since the start.", "t": 0, "python": "3.14.10", "pymodbus": "3.13.1", "port": 502, "unit": 1, "ticks_requested": 60, "interval_s": 30.0, "block_pause_s": 0.3, "timeout_s": 10.0, "recovery_s": 8.0, "with_config": true, "retry": true, "retry_delay_s": 1.0}
+{"type": "event", "t": 0, "tick": 0, "event": "connected"}
+{"type": "read", "t": 0, "tick": 0, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 269.8, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 0, "tick": 0, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.3, "connected_before": true, "registers": [6200]}
+{"type": "read", "t": 1, "tick": 0, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 169.6, "connected_before": true, "registers": [700, 0, 600, 0, 0, 600, 0, 700, 64936, 645, 1900, 1912, 1900]}
+{"type": "read", "t": 1, "tick": 0, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 115.6, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 2, "tick": 0, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 71.1, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 2, "tick": 0, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 73.4, "connected_before": true, "registers": [305]}
+{"type": "read", "t": 2, "tick": 0, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 146.1, "connected_before": true, "registers": [2300, 65288, 4990]}
+{"type": "read", "t": 3, "tick": 0, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 187.5, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6200, 9730, 510, 64360, 260, 345]}
+{"type": "read", "t": 4, "tick": 0, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 1, "outcome": "modbus_exception_51", "error": "exception code 51", "duration_ms": 371.2, "connected_before": true, "registers": null}
+{"type": "event", "t": 4, "tick": 0, "event": "disconnected"}
+{"type": "event", "t": 5, "tick": 0, "event": "connected"}
+{"type": "read", "t": 5, "tick": 0, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 337.9, "connected_before": false, "registers": [1]}
+{"type": "read", "t": 6, "tick": 0, "bucket": "CONFIG", "label": "charge_power_pct", "address": "0x3608", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.3, "connected_before": true, "registers": [15952]}
+{"type": "read", "t": 6, "tick": 0, "bucket": "CONFIG", "label": "discharge_power_pct", "address": "0x361D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 66.8, "connected_before": true, "registers": [16710]}
+{"type": "read", "t": 7, "tick": 0, "bucket": "LOW", "label": "low_energy_block", "address": "0x40C5", "count": 74, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 91.1, "connected_before": true, "registers": [12, 13675, 0, 263, 0, 4803, 1, 10494, 4, 37920, 0, 120, 0, 4312, 1, 3001, 4, 7912, 0, 119, 0, 4269, 1, 2316, 4, 5212, 0, 461, 0, 17026, 3, 38482, 14, 2591, 0, 0, 0, 0, 0, 0, 0, 0, 0, 92, 0, 2107, 0, 63522, 3, 53424, 0, 131, 0, 10108, 1, 36489, 6, 6812, 0, 210, 0, 3112, 1, 5504, 4, 12887, 0, 131, 0, 9806, 1, 32484, 5, 57337]}
+{"type": "event", "t": 7, "tick": 0, "event": "disconnected"}
+{"type": "tick", "tick": 0, "t": 7, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM", "CONFIG", "LOW"], "duration_ms": 6861.8, "connects_in_tick": 2}
+{"type": "event", "t": 30, "tick": 1, "event": "connected"}
+{"type": "read", "t": 30, "tick": 1, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 178.1, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 30, "tick": 1, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.8, "connected_before": true, "registers": [6210]}
+{"type": "read", "t": 31, "tick": 1, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 127.0, "connected_before": true, "registers": [959, 0, 314, 0, 0, 600, 0, 959, 65222, 359, 1873, 1885, 1873]}
+{"type": "event", "t": 31, "tick": 1, "event": "disconnected"}
+{"type": "tick", "tick": 1, "t": 31, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 976.3, "connects_in_tick": 1}
+{"type": "event", "t": 60, "tick": 2, "event": "connected"}
+{"type": "read", "t": 60, "tick": 2, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 247.2, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 60, "tick": 2, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.3, "connected_before": true, "registers": [6220]}
+{"type": "read", "t": 61, "tick": 2, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.1, "connected_before": true, "registers": [811, 0, 435, 0, 0, 600, 0, 811, 65101, 480, 1846, 1858, 1846]}
+{"type": "read", "t": 61, "tick": 2, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 85.6, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 61, "tick": 2, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 128.7, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 62, "tick": 2, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 72.1, "connected_before": true, "registers": [305]}
+{"type": "read", "t": 62, "tick": 2, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 69.9, "connected_before": true, "registers": [2310, 65289, 4991]}
+{"type": "read", "t": 63, "tick": 2, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 82.5, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6220, 9730, 510, 64360, 260, 345]}
+{"type": "event", "t": 63, "tick": 2, "event": "disconnected"}
+{"type": "tick", "tick": 2, "t": 63, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 2943.8, "connects_in_tick": 1}
+{"type": "event", "t": 90, "tick": 3, "event": "connected"}
+{"type": "read", "t": 90, "tick": 3, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 198.4, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 90, "tick": 3, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 153.4, "connected_before": true, "registers": [6230]}
+{"type": "read", "t": 92, "tick": 3, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 1172.8, "connected_before": true, "registers": [1070, 0, 149, 0, 0, 600, 0, 1070, 65387, 194, 1819, 1831, 1819]}
+{"type": "event", "t": 92, "tick": 3, "event": "disconnected"}
+{"type": "tick", "tick": 3, "t": 92, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 2127.2, "connects_in_tick": 1}
+{"type": "event", "t": 120, "tick": 4, "event": "connected"}
+{"type": "read", "t": 120, "tick": 4, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 200.1, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 120, "tick": 4, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 103.2, "connected_before": true, "registers": [6240]}
+{"type": "read", "t": 121, "tick": 4, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 152.4, "connected_before": true, "registers": [922, 0, 270, 0, 0, 600, 0, 922, 65266, 315, 1792, 1804, 1792]}
+{"type": "read", "t": 121, "tick": 4, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 75.2, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 121, "tick": 4, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 82.2, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 122, "tick": 4, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 86.8, "connected_before": true, "registers": [305]}
+{"type": "read", "t": 122, "tick": 4, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 124.5, "connected_before": true, "registers": [2307, 65289, 4992]}
+{"type": "read", "t": 123, "tick": 4, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 71.9, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6240, 9730, 510, 64360, 260, 345]}
+{"type": "event", "t": 123, "tick": 4, "event": "disconnected"}
+{"type": "tick", "tick": 4, "t": 123, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3005.3, "connects_in_tick": 1}
+{"type": "event", "t": 150, "tick": 5, "event": "connected"}
+{"type": "read", "t": 150, "tick": 5, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 273.9, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 150, "tick": 5, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.4, "connected_before": true, "registers": [6250]}
+{"type": "read", "t": 151, "tick": 5, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.1, "connected_before": true, "registers": [774, 0, 391, 0, 0, 600, 0, 774, 65145, 436, 1765, 1777, 1765]}
+{"type": "event", "t": 151, "tick": 5, "event": "disconnected"}
+{"type": "tick", "tick": 5, "t": 151, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1029.0, "connects_in_tick": 1}
+{"type": "event", "t": 180, "tick": 6, "event": "connected"}
+{"type": "read", "t": 180, "tick": 6, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 307.5, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 181, "tick": 6, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 283.8, "connected_before": true, "registers": [6260]}
+{"type": "read", "t": 181, "tick": 6, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 301.7, "connected_before": true, "registers": [1033, 0, 105, 0, 0, 600, 0, 1033, 65431, 150, 1738, 1750, 1738]}
+{"type": "read", "t": 182, "tick": 6, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 148.8, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 182, "tick": 6, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 227.7, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 183, "tick": 6, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 216.0, "connected_before": true, "registers": [304]}
+{"type": "read", "t": 183, "tick": 6, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 230.0, "connected_before": true, "registers": [2304, 65289, 4993]}
+{"type": "read", "t": 184, "tick": 6, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 220.6, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6260, 9730, 511, 64362, 260, 345]}
+{"type": "event", "t": 184, "tick": 6, "event": "disconnected"}
+{"type": "tick", "tick": 6, "t": 184, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 4045.6, "connects_in_tick": 1}
+{"type": "event", "t": 210, "tick": 7, "event": "connected"}
+{"type": "read", "t": 210, "tick": 7, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 326.8, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 210, "tick": 7, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 204.0, "connected_before": true, "registers": [6270]}
+{"type": "read", "t": 211, "tick": 7, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 98.6, "connected_before": true, "registers": [885, 0, 226, 0, 0, 600, 0, 885, 65310, 271, 1711, 1723, 1711]}
+{"type": "event", "t": 211, "tick": 7, "event": "disconnected"}
+{"type": "tick", "tick": 7, "t": 211, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1232.4, "connects_in_tick": 1}
+{"type": "event", "t": 240, "tick": 8, "event": "connected"}
+{"type": "read", "t": 240, "tick": 8, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 300.6, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 240, "tick": 8, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 100.7, "connected_before": true, "registers": [6280]}
+{"type": "read", "t": 241, "tick": 8, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 107.0, "connected_before": true, "registers": [737, 0, 347, 0, 0, 600, 0, 737, 65189, 392, 1684, 1696, 1684]}
+{"type": "read", "t": 241, "tick": 8, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.3, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 242, "tick": 8, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 72.3, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 242, "tick": 8, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 75.6, "connected_before": true, "registers": [304]}
+{"type": "read", "t": 242, "tick": 8, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.1, "connected_before": true, "registers": [2301, 65288, 4994]}
+{"type": "read", "t": 243, "tick": 8, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.4, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6280, 9730, 511, 64362, 260, 345]}
+{"type": "event", "t": 243, "tick": 8, "event": "disconnected"}
+{"type": "tick", "tick": 8, "t": 243, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 2972.8, "connects_in_tick": 1}
+{"type": "event", "t": 270, "tick": 9, "event": "connected"}
+{"type": "read", "t": 270, "tick": 9, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 189.8, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 270, "tick": 9, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 69.3, "connected_before": true, "registers": [6290]}
+{"type": "read", "t": 271, "tick": 9, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 136.3, "connected_before": true, "registers": [996, 0, 61, 0, 0, 600, 0, 996, 65475, 106, 1657, 1669, 1657]}
+{"type": "event", "t": 271, "tick": 9, "event": "disconnected"}
+{"type": "tick", "tick": 9, "t": 271, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 998.7, "connects_in_tick": 1}
+{"type": "event", "t": 300, "tick": 10, "event": "connected"}
+{"type": "read", "t": 300, "tick": 10, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 188.4, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 300, "tick": 10, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.1, "connected_before": true, "registers": [6300]}
+{"type": "read", "t": 301, "tick": 10, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 138.3, "connected_before": true, "registers": [848, 0, 182, 0, 0, 600, 0, 848, 65354, 227, 1630, 1642, 1630]}
+{"type": "read", "t": 301, "tick": 10, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 109.0, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 301, "tick": 10, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 99.9, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 302, "tick": 10, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.0, "connected_before": true, "registers": [304]}
+{"type": "read", "t": 302, "tick": 10, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.4, "connected_before": true, "registers": [2311, 65289, 4990]}
+{"type": "read", "t": 303, "tick": 10, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 128.5, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6300, 9730, 512, 64364, 260, 345]}
+{"type": "read", "t": 303, "tick": 10, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 113.0, "connected_before": true, "registers": [1]}
+{"type": "read", "t": 305, "tick": 10, "bucket": "CONFIG", "label": "charge_power_pct", "address": "0x3608", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 1212.5, "connected_before": true, "registers": [15952]}
+{"type": "read", "t": 305, "tick": 10, "bucket": "CONFIG", "label": "discharge_power_pct", "address": "0x361D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.0, "connected_before": true, "registers": [16710]}
+{"type": "read", "t": 306, "tick": 10, "bucket": "LOW", "label": "low_energy_block", "address": "0x40C5", "count": 74, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 370.2, "connected_before": true, "registers": [12, 13689, 0, 268, 0, 4808, 1, 10499, 4, 37925, 0, 120, 0, 4312, 1, 3001, 4, 7912, 0, 119, 0, 4269, 1, 2316, 4, 5212, 0, 468, 0, 17033, 3, 38489, 14, 2598, 0, 0, 0, 0, 0, 0, 0, 0, 0, 94, 0, 2109, 0, 63524, 3, 53426, 0, 131, 0, 10108, 1, 36489, 6, 6812, 0, 217, 0, 3119, 1, 5511, 4, 12894, 0, 131, 0, 9806, 1, 32484, 5, 57337]}
+{"type": "event", "t": 306, "tick": 10, "event": "disconnected"}
+{"type": "tick", "tick": 10, "t": 306, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM", "CONFIG", "LOW"], "duration_ms": 5950.7, "connects_in_tick": 1}
+{"type": "event", "t": 330, "tick": 11, "event": "connected"}
+{"type": "read", "t": 330, "tick": 11, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 235.9, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 330, "tick": 11, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 71.2, "connected_before": true, "registers": [6310]}
+{"type": "read", "t": 331, "tick": 11, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 81.0, "connected_before": true, "registers": [700, 0, 303, 0, 0, 600, 0, 700, 65233, 348, 1603, 1615, 1603]}
+{"type": "event", "t": 331, "tick": 11, "event": "disconnected"}
+{"type": "tick", "tick": 11, "t": 331, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 990.7, "connects_in_tick": 1}
+{"type": "event", "t": 360, "tick": 12, "event": "connected"}
+{"type": "read", "t": 360, "tick": 12, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 196.8, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 360, "tick": 12, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 146.1, "connected_before": true, "registers": [6320]}
+{"type": "read", "t": 361, "tick": 12, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 75.4, "connected_before": true, "registers": [959, 0, 17, 0, 0, 600, 0, 959, 65519, 62, 1576, 1588, 1576]}
+{"type": "read", "t": 361, "tick": 12, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 145.0, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 362, "tick": 12, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 163.8, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 362, "tick": 12, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 113.5, "connected_before": true, "registers": [303]}
+{"type": "read", "t": 363, "tick": 12, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 278.9, "connected_before": true, "registers": [2308, 65289, 4991]}
+{"type": "read", "t": 363, "tick": 12, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 107.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6320, 9730, 512, 64364, 259, 345]}
+{"type": "event", "t": 363, "tick": 12, "event": "disconnected"}
+{"type": "tick", "tick": 12, "t": 363, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3338.1, "connects_in_tick": 1}
+{"type": "event", "t": 390, "tick": 13, "event": "connected"}
+{"type": "read", "t": 390, "tick": 13, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 186.2, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 390, "tick": 13, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 118.6, "connected_before": true, "registers": [6330]}
+{"type": "read", "t": 391, "tick": 13, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 145.3, "connected_before": true, "registers": [811, 0, 138, 0, 0, 600, 0, 811, 65398, 183, 1549, 1561, 1549]}
+{"type": "event", "t": 391, "tick": 13, "event": "disconnected"}
+{"type": "tick", "tick": 13, "t": 391, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1052.6, "connects_in_tick": 1}
+{"type": "event", "t": 420, "tick": 14, "event": "connected"}
+{"type": "read", "t": 420, "tick": 14, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 185.3, "connected_before": false, "registers": [65084]}
+{"type": "read", "t": 420, "tick": 14, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 67.9, "connected_before": true, "registers": [6340]}
+{"type": "read", "t": 421, "tick": 14, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 161.2, "connected_before": true, "registers": [1070, 0, 0, 0, 0, 452, 0, 1070, 0, 45, 1522, 1534, 1522]}
+{"type": "read", "t": 421, "tick": 14, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 141.2, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 422, "tick": 14, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 225.7, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 422, "tick": 14, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 239.2, "connected_before": true, "registers": [303]}
+{"type": "read", "t": 423, "tick": 14, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 296.5, "connected_before": true, "registers": [2305, 65350, 4992]}
+{"type": "read", "t": 423, "tick": 14, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 208.6, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6340, 9730, 512, 64653, 259, 345]}
+{"type": "event", "t": 423, "tick": 14, "event": "disconnected"}
+{"type": "tick", "tick": 14, "t": 423, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3636.3, "connects_in_tick": 1}
+{"type": "event", "t": 450, "tick": 15, "event": "connected"}
+{"type": "read", "t": 450, "tick": 15, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 194.4, "connected_before": false, "registers": [64963]}
+{"type": "read", "t": 450, "tick": 15, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 82.1, "connected_before": true, "registers": [6348]}
+{"type": "read", "t": 451, "tick": 15, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 75.0, "connected_before": true, "registers": [922, 0, 0, 0, 0, 573, 0, 922, 0, 45, 1495, 1507, 1495]}
+{"type": "event", "t": 451, "tick": 15, "event": "disconnected"}
+{"type": "tick", "tick": 15, "t": 451, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 954.9, "connects_in_tick": 1}
+{"type": "event", "t": 480, "tick": 16, "event": "connected"}
+{"type": "read", "t": 480, "tick": 16, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 255.2, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 480, "tick": 16, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 151.2, "connected_before": true, "registers": [6357]}
+{"type": "read", "t": 481, "tick": 16, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.1, "connected_before": true, "registers": [774, 0, 94, 0, 0, 600, 0, 774, 65442, 139, 1468, 1480, 1468]}
+{"type": "read", "t": 481, "tick": 16, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.5, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 482, "tick": 16, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 588.9, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 482, "tick": 16, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 147.7, "connected_before": true, "registers": [303]}
+{"type": "read", "t": 483, "tick": 16, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 91.3, "connected_before": true, "registers": [2302, 65288, 4993]}
+{"type": "read", "t": 483, "tick": 16, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 127.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6357, 9730, 513, 64366, 259, 345]}
+{"type": "event", "t": 483, "tick": 16, "event": "disconnected"}
+{"type": "tick", "tick": 16, "t": 483, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3624.8, "connects_in_tick": 1}
+{"type": "event", "t": 510, "tick": 17, "event": "connected"}
+{"type": "read", "t": 510, "tick": 17, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 258.6, "connected_before": false, "registers": [65128]}
+{"type": "read", "t": 510, "tick": 17, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 100.5, "connected_before": true, "registers": [6367]}
+{"type": "read", "t": 511, "tick": 17, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 151.0, "connected_before": true, "registers": [1033, 0, 0, 0, 0, 408, 0, 1033, 0, 45, 1441, 1453, 1441]}
+{"type": "event", "t": 511, "tick": 17, "event": "disconnected"}
+{"type": "tick", "tick": 17, "t": 511, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1113.5, "connects_in_tick": 1}
+{"type": "event", "t": 540, "tick": 18, "event": "connected"}
+{"type": "read", "t": 540, "tick": 18, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 182.4, "connected_before": false, "registers": [65007]}
+{"type": "read", "t": 540, "tick": 18, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.2, "connected_before": true, "registers": [6374]}
+{"type": "read", "t": 541, "tick": 18, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 128.4, "connected_before": true, "registers": [885, 0, 0, 0, 0, 529, 0, 885, 0, 45, 1414, 1426, 1414]}
+{"type": "read", "t": 541, "tick": 18, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 81.3, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 541, "tick": 18, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 75.1, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 542, "tick": 18, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.5, "connected_before": true, "registers": [302]}
+{"type": "read", "t": 542, "tick": 18, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 145.6, "connected_before": true, "registers": [2312, 65319, 4994]}
+{"type": "read", "t": 543, "tick": 18, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 73.7, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6374, 9730, 513, 64505, 259, 345]}
+{"type": "event", "t": 543, "tick": 18, "event": "disconnected"}
+{"type": "tick", "tick": 18, "t": 543, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 2944.5, "connects_in_tick": 1}
+{"type": "event", "t": 570, "tick": 19, "event": "connected"}
+{"type": "read", "t": 571, "tick": 19, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 1050.7, "connected_before": false, "registers": null}
+{"type": "read", "t": 572, "tick": 19, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 79.0, "connected_before": true, "registers": [64936]}
+{"type": "read", "t": 572, "tick": 19, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 98.0, "connected_before": true, "registers": [6383]}
+{"type": "read", "t": 573, "tick": 19, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 144.2, "connected_before": true, "registers": [737, 0, 50, 0, 0, 600, 0, 737, 65486, 95, 1387, 1399, 1387]}
+{"type": "event", "t": 573, "tick": 19, "event": "disconnected"}
+{"type": "tick", "tick": 19, "t": 573, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 2977.5, "connects_in_tick": 1}
+{"type": "read", "t": 610, "tick": 20, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "not_connected", "error": "connect() returned False", "duration_ms": 10104.2, "connected_before": false, "registers": null}
+{"type": "tick", "tick": 20, "t": 618, "ok": false, "aborted_by": "not_connected", "buckets": ["HIGH", "MEDIUM", "CONFIG", "LOW"], "duration_ms": 18106.9, "connects_in_tick": 0}
+{"type": "read", "t": 640, "tick": 21, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "not_connected", "error": "connect() returned False", "duration_ms": 10104.9, "connected_before": false, "registers": null}
+{"type": "tick", "tick": 21, "t": 648, "ok": false, "aborted_by": "not_connected", "buckets": ["HIGH"], "duration_ms": 18107.5, "connects_in_tick": 0}
+{"type": "event", "t": 660, "tick": 22, "event": "connected"}
+{"type": "read", "t": 660, "tick": 22, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 196.6, "connected_before": false, "registers": [64936]}
+{"type": "read", "t": 660, "tick": 22, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 147.7, "connected_before": true, "registers": [6407]}
+{"type": "read", "t": 661, "tick": 22, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 108.0, "connected_before": true, "registers": [700, 0, 6, 0, 0, 600, 0, 700, 65530, 51, 1306, 1318, 1306]}
+{"type": "read", "t": 661, "tick": 22, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 169.0, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 662, "tick": 22, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.4, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 662, "tick": 22, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 97.4, "connected_before": true, "registers": [302]}
+{"type": "read", "t": 662, "tick": 22, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 124.9, "connected_before": true, "registers": [2306, 65289, 4991]}
+{"type": "read", "t": 663, "tick": 22, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.3, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6407, 9730, 514, 64369, 259, 345]}
+{"type": "event", "t": 663, "tick": 22, "event": "disconnected"}
+{"type": "tick", "tick": 22, "t": 663, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3105.8, "connects_in_tick": 1}
+{"type": "event", "t": 690, "tick": 23, "event": "connected"}
+{"type": "read", "t": 690, "tick": 23, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 185.5, "connected_before": false, "registers": [65216]}
+{"type": "read", "t": 690, "tick": 23, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 99.0, "connected_before": true, "registers": [6417]}
+{"type": "read", "t": 691, "tick": 23, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 137.0, "connected_before": true, "registers": [959, 0, 0, 0, 0, 320, 0, 959, 0, 45, 1279, 1291, 1279]}
+{"type": "event", "t": 691, "tick": 23, "event": "disconnected"}
+{"type": "tick", "tick": 23, "t": 691, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1025.1, "connects_in_tick": 1}
+{"type": "event", "t": 720, "tick": 24, "event": "connected"}
+{"type": "read", "t": 720, "tick": 24, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 250.1, "connected_before": false, "registers": [65095]}
+{"type": "read", "t": 720, "tick": 24, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 71.2, "connected_before": true, "registers": [6422]}
+{"type": "read", "t": 721, "tick": 24, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 97.8, "connected_before": true, "registers": [811, 0, 0, 0, 0, 441, 0, 811, 0, 45, 1252, 1264, 1252]}
+{"type": "read", "t": 721, "tick": 24, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.3, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 722, "tick": 24, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 127.6, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 722, "tick": 24, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 136.0, "connected_before": true, "registers": [301]}
+{"type": "read", "t": 722, "tick": 24, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.9, "connected_before": true, "registers": [2303, 65354, 4992]}
+{"type": "read", "t": 723, "tick": 24, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.3, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6422, 9730, 514, 64678, 258, 345]}
+{"type": "event", "t": 723, "tick": 24, "event": "disconnected"}
+{"type": "tick", "tick": 24, "t": 723, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3036.8, "connects_in_tick": 1}
+{"type": "event", "t": 750, "tick": 25, "event": "connected"}
+{"type": "read", "t": 750, "tick": 25, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 182.7, "connected_before": false, "registers": [65381]}
+{"type": "read", "t": 750, "tick": 25, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 186.1, "connected_before": true, "registers": [6430]}
+{"type": "read", "t": 751, "tick": 25, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.1, "connected_before": true, "registers": [1070, 0, 0, 0, 0, 155, 0, 1070, 0, 45, 1225, 1237, 1225]}
+{"type": "event", "t": 751, "tick": 25, "event": "disconnected"}
+{"type": "tick", "tick": 25, "t": 751, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1052.2, "connects_in_tick": 1}
+{"type": "event", "t": 780, "tick": 26, "event": "connected"}
+{"type": "read", "t": 780, "tick": 26, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 194.0, "connected_before": false, "registers": [65260]}
+{"type": "read", "t": 780, "tick": 26, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 72.8, "connected_before": true, "registers": [6432]}
+{"type": "read", "t": 781, "tick": 26, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 177.5, "connected_before": true, "registers": [922, 0, 0, 0, 0, 276, 0, 922, 0, 45, 1198, 1210, 1198]}
+{"type": "read", "t": 781, "tick": 26, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.8, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 782, "tick": 26, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 158.5, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 782, "tick": 26, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 159.7, "connected_before": true, "registers": [301]}
+{"type": "read", "t": 782, "tick": 26, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 92.3, "connected_before": true, "registers": [2300, 65422, 4993]}
+{"type": "read", "t": 783, "tick": 26, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "modbus_exception_160", "error": "exception code 160", "duration_ms": 518.6, "connected_before": true, "registers": null}
+{"type": "read", "t": 784, "tick": 26, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 82.0, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6432, 9730, 514, 64999, 258, 345]}
+{"type": "event", "t": 784, "tick": 26, "event": "disconnected"}
+{"type": "tick", "tick": 26, "t": 784, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 4650.1, "connects_in_tick": 1}
+{"type": "event", "t": 810, "tick": 27, "event": "connected"}
+{"type": "read", "t": 810, "tick": 27, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 188.5, "connected_before": false, "registers": [65139]}
+{"type": "read", "t": 810, "tick": 27, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 102.1, "connected_before": true, "registers": [6437]}
+{"type": "read", "t": 811, "tick": 27, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 105.8, "connected_before": true, "registers": [774, 0, 0, 0, 0, 397, 0, 774, 0, 45, 1171, 1183, 1171]}
+{"type": "event", "t": 811, "tick": 27, "event": "disconnected"}
+{"type": "tick", "tick": 27, "t": 811, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 999.7, "connects_in_tick": 1}
+{"type": "event", "t": 840, "tick": 28, "event": "connected"}
+{"type": "read", "t": 840, "tick": 28, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 176.5, "connected_before": false, "registers": [65425]}
+{"type": "read", "t": 840, "tick": 28, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.1, "connected_before": true, "registers": [6443]}
+{"type": "read", "t": 841, "tick": 28, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.4, "connected_before": true, "registers": [1033, 0, 0, 0, 0, 111, 0, 1033, 0, 45, 1144, 1156, 1144]}
+{"type": "read", "t": 841, "tick": 28, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.4, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 841, "tick": 28, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 175.9, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 842, "tick": 28, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 98.7, "connected_before": true, "registers": [301]}
+{"type": "read", "t": 842, "tick": 28, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 107.8, "connected_before": true, "registers": [2310, 65490, 4994]}
+{"type": "read", "t": 843, "tick": 28, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 89.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6443, 9730, 514, 65320, 258, 345]}
+{"type": "event", "t": 843, "tick": 28, "event": "disconnected"}
+{"type": "tick", "tick": 28, "t": 843, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 2998.1, "connects_in_tick": 1}
+{"type": "event", "t": 870, "tick": 29, "event": "connected"}
+{"type": "read", "t": 870, "tick": 29, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 274.6, "connected_before": false, "registers": [65304]}
+{"type": "read", "t": 870, "tick": 29, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 67.9, "connected_before": true, "registers": [6445]}
+{"type": "read", "t": 871, "tick": 29, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.0, "connected_before": true, "registers": [885, 0, 0, 0, 0, 232, 0, 885, 0, 45, 1117, 1129, 1117]}
+{"type": "event", "t": 871, "tick": 29, "event": "disconnected"}
+{"type": "tick", "tick": 29, "t": 871, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1025.4, "connects_in_tick": 1}
+{"type": "event", "t": 900, "tick": 30, "event": "connected"}
+{"type": "read", "t": 900, "tick": 30, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 509.3, "connected_before": false, "registers": [65183]}
+{"type": "read", "t": 901, "tick": 30, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 72.2, "connected_before": true, "registers": [6449]}
+{"type": "read", "t": 901, "tick": 30, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 91.6, "connected_before": true, "registers": [737, 0, 0, 0, 0, 353, 0, 737, 0, 45, 1090, 1102, 1090]}
+{"type": "read", "t": 901, "tick": 30, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.7, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 902, "tick": 30, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.5, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 902, "tick": 30, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 102.7, "connected_before": true, "registers": [300]}
+{"type": "read", "t": 903, "tick": 30, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 72.5, "connected_before": true, "registers": [2307, 65391, 4990]}
+{"type": "read", "t": 903, "tick": 30, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 107.1, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6449, 9730, 514, 64849, 258, 345]}
+{"type": "read", "t": 903, "tick": 30, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 126.5, "connected_before": true, "registers": [1]}
+{"type": "read", "t": 904, "tick": 30, "bucket": "CONFIG", "label": "charge_power_pct", "address": "0x3608", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 124.9, "connected_before": true, "registers": [15952]}
+{"type": "read", "t": 905, "tick": 30, "bucket": "CONFIG", "label": "discharge_power_pct", "address": "0x361D", "count": 1, "attempt": 1, "outcome": "modbus_exception_54", "error": "exception code 54", "duration_ms": 640.9, "connected_before": true, "registers": null}
+{"type": "event", "t": 905, "tick": 30, "event": "disconnected"}
+{"type": "event", "t": 906, "tick": 30, "event": "connected"}
+{"type": "read", "t": 906, "tick": 30, "bucket": "CONFIG", "label": "discharge_power_pct", "address": "0x361D", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 275.3, "connected_before": false, "registers": [16710]}
+{"type": "read", "t": 907, "tick": 30, "bucket": "LOW", "label": "low_energy_block", "address": "0x40C5", "count": 74, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 81.6, "connected_before": true, "registers": [12, 13712, 0, 275, 0, 4815, 1, 10506, 4, 37932, 0, 120, 0, 4312, 1, 3001, 4, 7912, 0, 119, 0, 4269, 1, 2316, 4, 5212, 0, 483, 0, 17048, 3, 38504, 14, 2613, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95, 0, 2110, 0, 63525, 3, 53427, 0, 131, 0, 10108, 1, 36489, 6, 6812, 0, 232, 0, 3134, 1, 5526, 4, 12909, 0, 131, 0, 9806, 1, 32484, 5, 57337]}
+{"type": "event", "t": 907, "tick": 30, "event": "disconnected"}
+{"type": "tick", "tick": 30, "t": 907, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM", "CONFIG", "LOW"], "duration_ms": 7184.4, "connects_in_tick": 2}
+{"type": "event", "t": 930, "tick": 31, "event": "connected"}
+{"type": "read", "t": 930, "tick": 31, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 192.8, "connected_before": false, "registers": [65469]}
+{"type": "read", "t": 930, "tick": 31, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 73.2, "connected_before": true, "registers": [6455]}
+{"type": "read", "t": 931, "tick": 31, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 120.2, "connected_before": true, "registers": [996, 0, 0, 0, 0, 67, 0, 996, 0, 45, 1063, 1075, 1063]}
+{"type": "event", "t": 931, "tick": 31, "event": "disconnected"}
+{"type": "tick", "tick": 31, "t": 931, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 991.5, "connects_in_tick": 1}
+{"type": "event", "t": 960, "tick": 32, "event": "connected"}
+{"type": "read", "t": 960, "tick": 32, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 273.0, "connected_before": false, "registers": [65348]}
+{"type": "read", "t": 960, "tick": 32, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 95.1, "connected_before": true, "registers": [6456]}
+{"type": "read", "t": 961, "tick": 32, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.7, "connected_before": true, "registers": [848, 0, 0, 0, 0, 188, 0, 848, 0, 45, 1036, 1048, 1036]}
+{"type": "read", "t": 961, "tick": 32, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.7, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 961, "tick": 32, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 69.0, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 962, "tick": 32, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.5, "connected_before": true, "registers": [300]}
+{"type": "read", "t": 963, "tick": 32, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 390.0, "connected_before": true, "registers": [2304, 65458, 4991]}
+{"type": "read", "t": 963, "tick": 32, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 105.7, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6456, 9730, 515, 65171, 258, 345]}
+{"type": "event", "t": 963, "tick": 32, "event": "disconnected"}
+{"type": "tick", "tick": 32, "t": 963, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3281.1, "connects_in_tick": 1}
+{"type": "event", "t": 990, "tick": 33, "event": "connected"}
+{"type": "read", "t": 990, "tick": 33, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 219.6, "connected_before": false, "registers": [65227]}
+{"type": "read", "t": 990, "tick": 33, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 158.6, "connected_before": true, "registers": [6459]}
+{"type": "read", "t": 991, "tick": 33, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 129.4, "connected_before": true, "registers": [700, 0, 0, 0, 0, 309, 0, 700, 0, 45, 1009, 1021, 1009]}
+{"type": "event", "t": 991, "tick": 33, "event": "disconnected"}
+{"type": "tick", "tick": 33, "t": 991, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1112.9, "connects_in_tick": 1}
+{"type": "event", "t": 1020, "tick": 34, "event": "connected"}
+{"type": "read", "t": 1020, "tick": 34, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 238.0, "connected_before": false, "registers": [65513]}
+{"type": "read", "t": 1020, "tick": 34, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 106.2, "connected_before": true, "registers": [6464]}
+{"type": "read", "t": 1021, "tick": 34, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 140.1, "connected_before": true, "registers": [959, 0, 0, 0, 0, 23, 0, 959, 0, 45, 982, 994, 982]}
+{"type": "read", "t": 1021, "tick": 34, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.9, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1022, "tick": 34, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.6, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1022, "tick": 34, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.5, "connected_before": true, "registers": [300]}
+{"type": "read", "t": 1022, "tick": 34, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 100.2, "connected_before": true, "registers": [2301, 65527, 4992]}
+{"type": "read", "t": 1023, "tick": 34, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.3, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6464, 9730, 515, 65491, 258, 345]}
+{"type": "event", "t": 1023, "tick": 34, "event": "disconnected"}
+{"type": "tick", "tick": 34, "t": 1023, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 2998.8, "connects_in_tick": 1}
+{"type": "event", "t": 1050, "tick": 35, "event": "connected"}
+{"type": "read", "t": 1050, "tick": 35, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 217.9, "connected_before": false, "registers": [65392]}
+{"type": "read", "t": 1050, "tick": 35, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 117.8, "connected_before": true, "registers": [6465]}
+{"type": "read", "t": 1051, "tick": 35, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 106.2, "connected_before": true, "registers": [811, 0, 0, 0, 0, 144, 0, 811, 0, 45, 955, 967, 955]}
+{"type": "event", "t": 1051, "tick": 35, "event": "disconnected"}
+{"type": "tick", "tick": 35, "t": 1051, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1047.2, "connects_in_tick": 1}
+{"type": "event", "t": 1080, "tick": 36, "event": "connected"}
+{"type": "read", "t": 1080, "tick": 36, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 185.4, "connected_before": false, "registers": [142]}
+{"type": "read", "t": 1080, "tick": 36, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 125.7, "connected_before": true, "registers": [6467]}
+{"type": "read", "t": 1081, "tick": 36, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 142.7, "connected_before": true, "registers": [928, 0, 0, 0, 142, 0, 0, 1070, 0, 45, 928, 940, 928]}
+{"type": "read", "t": 1081, "tick": 36, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 116.0, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1082, "tick": 36, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 403.7, "connected_before": true, "registers": null}
+{"type": "read", "t": 1083, "tick": 36, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 83.6, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1083, "tick": 36, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.2, "connected_before": true, "registers": [299]}
+{"type": "read", "t": 1084, "tick": 36, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 116.8, "connected_before": true, "registers": [2311, 58, 4993]}
+{"type": "read", "t": 1084, "tick": 36, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 98.1, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6467, 9730, 515, 276, 257, 345]}
+{"type": "event", "t": 1084, "tick": 36, "event": "disconnected"}
+{"type": "tick", "tick": 36, "t": 1084, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 4465.7, "connects_in_tick": 1}
+{"type": "event", "t": 1110, "tick": 37, "event": "connected"}
+{"type": "read", "t": 1110, "tick": 37, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 211.8, "connected_before": false, "registers": [21]}
+{"type": "read", "t": 1110, "tick": 37, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.5, "connected_before": true, "registers": [6465]}
+{"type": "read", "t": 1111, "tick": 37, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 121.1, "connected_before": true, "registers": [901, 0, 0, 0, 21, 0, 0, 922, 0, 45, 901, 913, 901]}
+{"type": "event", "t": 1111, "tick": 37, "event": "disconnected"}
+{"type": "tick", "tick": 37, "t": 1111, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1018.7, "connects_in_tick": 1}
+{"type": "event", "t": 1140, "tick": 38, "event": "connected"}
+{"type": "read", "t": 1140, "tick": 38, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 201.6, "connected_before": false, "registers": [65436]}
+{"type": "read", "t": 1140, "tick": 38, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 114.8, "connected_before": true, "registers": [6464]}
+{"type": "read", "t": 1141, "tick": 38, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 152.8, "connected_before": true, "registers": [774, 0, 0, 0, 0, 100, 0, 774, 0, 45, 874, 886, 874]}
+{"type": "read", "t": 1141, "tick": 38, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 72.6, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1142, "tick": 38, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 123.2, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1143, "tick": 38, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 706.0, "connected_before": true, "registers": null}
+{"type": "read", "t": 1144, "tick": 38, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 78.3, "connected_before": true, "registers": [299]}
+{"type": "read", "t": 1144, "tick": 38, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.7, "connected_before": true, "registers": [2308, 65495, 4994]}
+{"type": "read", "t": 1144, "tick": 38, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 88.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6464, 9730, 515, 65342, 257, 345]}
+{"type": "event", "t": 1144, "tick": 38, "event": "disconnected"}
+{"type": "tick", "tick": 38, "t": 1144, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 4724.8, "connects_in_tick": 1}
+{"type": "event", "t": 1170, "tick": 39, "event": "connected"}
+{"type": "read", "t": 1170, "tick": 39, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 215.9, "connected_before": false, "registers": [186]}
+{"type": "read", "t": 1170, "tick": 39, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 73.7, "connected_before": true, "registers": [6466]}
+{"type": "read", "t": 1171, "tick": 39, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 130.7, "connected_before": true, "registers": [847, 0, 0, 0, 186, 0, 0, 1033, 0, 45, 847, 859, 847]}
+{"type": "event", "t": 1171, "tick": 39, "event": "disconnected"}
+{"type": "tick", "tick": 39, "t": 1171, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1025.7, "connects_in_tick": 1}
+{"type": "event", "t": 1200, "tick": 40, "event": "connected"}
+{"type": "read", "t": 1200, "tick": 40, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 202.0, "connected_before": false, "registers": [65]}
+{"type": "read", "t": 1200, "tick": 40, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 97.0, "connected_before": true, "registers": [6463]}
+{"type": "read", "t": 1201, "tick": 40, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 84.8, "connected_before": true, "registers": [820, 0, 0, 0, 65, 0, 0, 885, 0, 45, 820, 832, 820]}
+{"type": "read", "t": 1201, "tick": 40, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 149.0, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1202, "tick": 40, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 100.4, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1202, "tick": 40, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 134.6, "connected_before": true, "registers": [299]}
+{"type": "read", "t": 1202, "tick": 40, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 130.5, "connected_before": true, "registers": [2305, 27, 4990]}
+{"type": "read", "t": 1203, "tick": 40, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 217.5, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6463, 9730, 515, 126, 257, 345]}
+{"type": "read", "t": 1203, "tick": 40, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 106.0, "connected_before": true, "registers": [1]}
+{"type": "read", "t": 1204, "tick": 40, "bucket": "CONFIG", "label": "charge_power_pct", "address": "0x3608", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.6, "connected_before": true, "registers": [15952]}
+{"type": "read", "t": 1204, "tick": 40, "bucket": "CONFIG", "label": "discharge_power_pct", "address": "0x361D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.5, "connected_before": true, "registers": [16710]}
+{"type": "read", "t": 1205, "tick": 40, "bucket": "LOW", "label": "low_energy_block", "address": "0x40C5", "count": 74, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 104.8, "connected_before": true, "registers": [12, 13720, 0, 276, 0, 4816, 1, 10507, 4, 37933, 0, 120, 0, 4312, 1, 3001, 4, 7912, 0, 119, 0, 4269, 1, 2316, 4, 5212, 0, 490, 0, 17055, 3, 38511, 14, 2620, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95, 0, 2110, 0, 63525, 3, 53427, 0, 131, 0, 10108, 1, 36489, 6, 6812, 0, 239, 0, 3141, 1, 5533, 4, 12916, 0, 131, 0, 9806, 1, 32484, 5, 57337]}
+{"type": "event", "t": 1205, "tick": 40, "event": "disconnected"}
+{"type": "tick", "tick": 40, "t": 1205, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM", "CONFIG", "LOW"], "duration_ms": 4809.8, "connects_in_tick": 1}
+{"type": "event", "t": 1230, "tick": 41, "event": "connected"}
+{"type": "read", "t": 1230, "tick": 41, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 197.5, "connected_before": false, "registers": [65480]}
+{"type": "read", "t": 1230, "tick": 41, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 90.0, "connected_before": true, "registers": [6462]}
+{"type": "read", "t": 1231, "tick": 41, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.0, "connected_before": true, "registers": [737, 0, 0, 0, 0, 56, 0, 737, 0, 45, 793, 805, 793]}
+{"type": "event", "t": 1231, "tick": 41, "event": "disconnected"}
+{"type": "tick", "tick": 41, "t": 1231, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 968.9, "connects_in_tick": 1}
+{"type": "event", "t": 1260, "tick": 42, "event": "connected"}
+{"type": "read", "t": 1260, "tick": 42, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 217.8, "connected_before": false, "registers": [230]}
+{"type": "read", "t": 1260, "tick": 42, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.6, "connected_before": true, "registers": [6463]}
+{"type": "read", "t": 1261, "tick": 42, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 95.7, "connected_before": true, "registers": [766, 0, 0, 0, 230, 0, 0, 996, 0, 45, 766, 778, 766]}
+{"type": "read", "t": 1261, "tick": 42, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.4, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1261, "tick": 42, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 68.7, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1262, "tick": 42, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 84.2, "connected_before": true, "registers": [298]}
+{"type": "read", "t": 1262, "tick": 42, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 90.1, "connected_before": true, "registers": [2302, 95, 4991]}
+{"type": "read", "t": 1263, "tick": 42, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 98.1, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6463, 9730, 515, 447, 257, 345]}
+{"type": "event", "t": 1263, "tick": 42, "event": "disconnected"}
+{"type": "tick", "tick": 42, "t": 1263, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 2928.0, "connects_in_tick": 1}
+{"type": "event", "t": 1290, "tick": 43, "event": "connected"}
+{"type": "read", "t": 1290, "tick": 43, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 194.3, "connected_before": false, "registers": [109]}
+{"type": "read", "t": 1290, "tick": 43, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 126.9, "connected_before": true, "registers": [6459]}
+{"type": "read", "t": 1291, "tick": 43, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.3, "connected_before": true, "registers": [739, 0, 0, 0, 109, 0, 0, 848, 0, 45, 739, 751, 739]}
+{"type": "event", "t": 1291, "tick": 43, "event": "disconnected"}
+{"type": "tick", "tick": 43, "t": 1291, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1006.0, "connects_in_tick": 1}
+{"type": "event", "t": 1320, "tick": 44, "event": "connected"}
+{"type": "read", "t": 1320, "tick": 44, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 210.7, "connected_before": false, "registers": [65524]}
+{"type": "read", "t": 1320, "tick": 44, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 73.2, "connected_before": true, "registers": [6457]}
+{"type": "read", "t": 1321, "tick": 44, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 161.7, "connected_before": true, "registers": [700, 0, 0, 0, 0, 12, 0, 700, 0, 45, 712, 724, 712]}
+{"type": "read", "t": 1321, "tick": 44, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.8, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1322, "tick": 44, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 103.3, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1322, "tick": 44, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.4, "connected_before": true, "registers": [298]}
+{"type": "read", "t": 1322, "tick": 44, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.1, "connected_before": true, "registers": [2312, 65531, 4992]}
+{"type": "read", "t": 1323, "tick": 44, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 175.6, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6457, 9730, 515, 65513, 257, 345]}
+{"type": "event", "t": 1323, "tick": 44, "event": "disconnected"}
+{"type": "tick", "tick": 44, "t": 1323, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3063.2, "connects_in_tick": 1}
+{"type": "event", "t": 1350, "tick": 45, "event": "connected"}
+{"type": "read", "t": 1350, "tick": 45, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 194.1, "connected_before": false, "registers": [274]}
+{"type": "read", "t": 1350, "tick": 45, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.0, "connected_before": true, "registers": [6457]}
+{"type": "read", "t": 1351, "tick": 45, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.2, "connected_before": true, "registers": [685, 0, 0, 0, 274, 0, 0, 959, 0, 45, 685, 697, 685]}
+{"type": "event", "t": 1351, "tick": 45, "event": "disconnected"}
+{"type": "tick", "tick": 45, "t": 1351, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 951.9, "connects_in_tick": 1}
+{"type": "event", "t": 1380, "tick": 46, "event": "connected"}
+{"type": "read", "t": 1380, "tick": 46, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 730.9, "connected_before": false, "registers": null}
+{"type": "read", "t": 1382, "tick": 46, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 126.1, "connected_before": true, "registers": [153]}
+{"type": "read", "t": 1382, "tick": 46, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 491.1, "connected_before": true, "registers": [6453]}
+{"type": "read", "t": 1383, "tick": 46, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 102.9, "connected_before": true, "registers": [658, 0, 0, 0, 153, 0, 0, 811, 0, 45, 658, 670, 658]}
+{"type": "read", "t": 1383, "tick": 46, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 127.5, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1384, "tick": 46, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 148.6, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1384, "tick": 46, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 88.8, "connected_before": true, "registers": [298]}
+{"type": "read", "t": 1384, "tick": 46, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 109.4, "connected_before": true, "registers": [2309, 63, 4993]}
+{"type": "read", "t": 1385, "tick": 46, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 118.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6453, 9730, 515, 297, 257, 345]}
+{"type": "event", "t": 1385, "tick": 46, "event": "disconnected"}
+{"type": "tick", "tick": 46, "t": 1385, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 5161.5, "connects_in_tick": 1}
+{"type": "event", "t": 1410, "tick": 47, "event": "connected"}
+{"type": "read", "t": 1410, "tick": 47, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 358.9, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1410, "tick": 47, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 89.7, "connected_before": true, "registers": [6450]}
+{"type": "read", "t": 1411, "tick": 47, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 146.3, "connected_before": true, "registers": [631, 39, 0, 0, 400, 0, 0, 1070, 39, 84, 631, 643, 631]}
+{"type": "event", "t": 1411, "tick": 47, "event": "disconnected"}
+{"type": "tick", "tick": 47, "t": 1411, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1198.3, "connects_in_tick": 1}
+{"type": "event", "t": 1440, "tick": 48, "event": "connected"}
+{"type": "read", "t": 1440, "tick": 48, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 218.0, "connected_before": false, "registers": [318]}
+{"type": "read", "t": 1440, "tick": 48, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 121.8, "connected_before": true, "registers": [6444]}
+{"type": "read", "t": 1441, "tick": 48, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 465.5, "connected_before": true, "registers": null}
+{"type": "read", "t": 1442, "tick": 48, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 74.4, "connected_before": true, "registers": [604, 0, 0, 0, 318, 0, 0, 922, 0, 45, 604, 616, 604]}
+{"type": "read", "t": 1443, "tick": 48, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 90.7, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1443, "tick": 48, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 94.1, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1443, "tick": 48, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 147.2, "connected_before": true, "registers": [297]}
+{"type": "read", "t": 1444, "tick": 48, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.7, "connected_before": true, "registers": [2306, 131, 4994]}
+{"type": "read", "t": 1444, "tick": 48, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 107.4, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6444, 9730, 514, 619, 256, 345]}
+{"type": "event", "t": 1444, "tick": 48, "event": "disconnected"}
+{"type": "tick", "tick": 48, "t": 1444, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 4519.1, "connects_in_tick": 1}
+{"type": "event", "t": 1470, "tick": 49, "event": "connected"}
+{"type": "read", "t": 1470, "tick": 49, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 286.5, "connected_before": false, "registers": [197]}
+{"type": "read", "t": 1470, "tick": 49, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 139.0, "connected_before": true, "registers": [6438]}
+{"type": "read", "t": 1471, "tick": 49, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 127.8, "connected_before": true, "registers": [577, 0, 0, 0, 197, 0, 0, 774, 0, 45, 577, 589, 577]}
+{"type": "event", "t": 1471, "tick": 49, "event": "disconnected"}
+{"type": "tick", "tick": 49, "t": 1471, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1155.3, "connects_in_tick": 1}
+{"type": "event", "t": 1500, "tick": 50, "event": "connected"}
+{"type": "read", "t": 1500, "tick": 50, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 233.0, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1500, "tick": 50, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 149.4, "connected_before": true, "registers": [6435]}
+{"type": "read", "t": 1501, "tick": 50, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 118.5, "connected_before": true, "registers": [550, 83, 0, 0, 400, 0, 0, 1033, 83, 128, 550, 562, 550]}
+{"type": "read", "t": 1502, "tick": 50, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 657.5, "connected_before": true, "registers": null}
+{"type": "read", "t": 1503, "tick": 50, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 70.7, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1503, "tick": 50, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 90.3, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1504, "tick": 50, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 75.8, "connected_before": true, "registers": [297]}
+{"type": "read", "t": 1504, "tick": 50, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.2, "connected_before": true, "registers": [2303, 165, 4990]}
+{"type": "read", "t": 1504, "tick": 50, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 77.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6435, 9730, 514, 778, 256, 345]}
+{"type": "read", "t": 1505, "tick": 50, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 1, "outcome": "modbus_exception_51", "error": "exception code 51", "duration_ms": 308.7, "connected_before": true, "registers": null}
+{"type": "event", "t": 1505, "tick": 50, "event": "disconnected"}
+{"type": "event", "t": 1507, "tick": 50, "event": "connected"}
+{"type": "read", "t": 1507, "tick": 50, "bucket": "CONFIG", "label": "user_mode", "address": "0x3371", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 437.3, "connected_before": false, "registers": [1]}
+{"type": "read", "t": 1507, "tick": 50, "bucket": "CONFIG", "label": "charge_power_pct", "address": "0x3608", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.3, "connected_before": true, "registers": [15952]}
+{"type": "read", "t": 1508, "tick": 50, "bucket": "CONFIG", "label": "discharge_power_pct", "address": "0x361D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.3, "connected_before": true, "registers": [16710]}
+{"type": "read", "t": 1508, "tick": 50, "bucket": "LOW", "label": "low_energy_block", "address": "0x40C5", "count": 74, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 96.8, "connected_before": true, "registers": [12, 13726, 0, 276, 0, 4816, 1, 10507, 4, 37933, 0, 121, 0, 4313, 1, 3002, 4, 7913, 0, 120, 0, 4270, 1, 2317, 4, 5213, 0, 497, 0, 17062, 3, 38518, 14, 2627, 0, 0, 0, 0, 0, 0, 0, 0, 0, 95, 0, 2110, 0, 63525, 3, 53427, 0, 131, 0, 10108, 1, 36489, 6, 6812, 0, 245, 0, 3147, 1, 5539, 4, 12922, 0, 131, 0, 9806, 1, 32484, 5, 57337]}
+{"type": "event", "t": 1508, "tick": 50, "event": "disconnected"}
+{"type": "tick", "tick": 50, "t": 1508, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM", "CONFIG", "LOW"], "duration_ms": 8354.4, "connects_in_tick": 2}
+{"type": "event", "t": 1530, "tick": 51, "event": "connected"}
+{"type": "read", "t": 1530, "tick": 51, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 268.4, "connected_before": false, "registers": [362]}
+{"type": "read", "t": 1530, "tick": 51, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 104.7, "connected_before": true, "registers": [6428]}
+{"type": "read", "t": 1531, "tick": 51, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 119.5, "connected_before": true, "registers": [523, 0, 0, 0, 362, 0, 0, 885, 0, 45, 523, 535, 523]}
+{"type": "event", "t": 1531, "tick": 51, "event": "disconnected"}
+{"type": "tick", "tick": 51, "t": 1531, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1095.9, "connects_in_tick": 1}
+{"type": "event", "t": 1560, "tick": 52, "event": "connected"}
+{"type": "read", "t": 1560, "tick": 52, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 221.1, "connected_before": false, "registers": [241]}
+{"type": "read", "t": 1560, "tick": 52, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 152.9, "connected_before": true, "registers": [6422]}
+{"type": "read", "t": 1561, "tick": 52, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 134.6, "connected_before": true, "registers": [496, 0, 0, 0, 241, 0, 0, 737, 0, 45, 496, 508, 496]}
+{"type": "read", "t": 1561, "tick": 52, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 109.3, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1562, "tick": 52, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 137.6, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1562, "tick": 52, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "modbus_exception_64", "error": "exception code 64", "duration_ms": 512.3, "connected_before": true, "registers": null}
+{"type": "read", "t": 1564, "tick": 52, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 2, "outcome": "ok", "error": null, "duration_ms": 117.3, "connected_before": true, "registers": [297]}
+{"type": "read", "t": 1564, "tick": 52, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 151.3, "connected_before": true, "registers": [2300, 100, 4991]}
+{"type": "read", "t": 1564, "tick": 52, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 74.1, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6422, 9730, 514, 469, 256, 345]}
+{"type": "event", "t": 1564, "tick": 52, "event": "disconnected"}
+{"type": "tick", "tick": 52, "t": 1564, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 4722.1, "connects_in_tick": 1}
+{"type": "event", "t": 1590, "tick": 53, "event": "connected"}
+{"type": "read", "t": 1590, "tick": 53, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 451.2, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1591, "tick": 53, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 67.9, "connected_before": true, "registers": [6418]}
+{"type": "read", "t": 1591, "tick": 53, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 130.9, "connected_before": true, "registers": [469, 127, 0, 0, 400, 0, 0, 996, 127, 172, 469, 481, 469]}
+{"type": "event", "t": 1591, "tick": 53, "event": "disconnected"}
+{"type": "tick", "tick": 53, "t": 1591, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1253.3, "connects_in_tick": 1}
+{"type": "event", "t": 1620, "tick": 54, "event": "connected"}
+{"type": "read", "t": 1620, "tick": 54, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 451.4, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1621, "tick": 54, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 66.5, "connected_before": true, "registers": [6412]}
+{"type": "read", "t": 1621, "tick": 54, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.9, "connected_before": true, "registers": [442, 6, 0, 0, 400, 0, 0, 848, 6, 51, 442, 454, 442]}
+{"type": "read", "t": 1621, "tick": 54, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 118.5, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1622, "tick": 54, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 94.5, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1622, "tick": 54, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 112.6, "connected_before": true, "registers": [296]}
+{"type": "read", "t": 1623, "tick": 54, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 131.2, "connected_before": true, "registers": [2310, 165, 4992]}
+{"type": "read", "t": 1623, "tick": 54, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 179.0, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6412, 9730, 514, 778, 256, 345]}
+{"type": "event", "t": 1623, "tick": 54, "event": "disconnected"}
+{"type": "tick", "tick": 54, "t": 1623, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3342.7, "connects_in_tick": 1}
+{"type": "event", "t": 1650, "tick": 55, "event": "connected"}
+{"type": "read", "t": 1650, "tick": 55, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 219.3, "connected_before": false, "registers": [285]}
+{"type": "read", "t": 1650, "tick": 55, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.4, "connected_before": true, "registers": [6405]}
+{"type": "read", "t": 1651, "tick": 55, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 69.7, "connected_before": true, "registers": [415, 0, 0, 0, 285, 0, 0, 700, 0, 45, 415, 427, 415]}
+{"type": "event", "t": 1651, "tick": 55, "event": "disconnected"}
+{"type": "tick", "tick": 55, "t": 1651, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 971.7, "connects_in_tick": 1}
+{"type": "event", "t": 1680, "tick": 56, "event": "connected"}
+{"type": "read", "t": 1680, "tick": 56, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 209.0, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1680, "tick": 56, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 78.1, "connected_before": true, "registers": [6400]}
+{"type": "read", "t": 1681, "tick": 56, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.9, "connected_before": true, "registers": [388, 171, 0, 0, 400, 0, 0, 959, 171, 216, 388, 400, 388]}
+{"type": "read", "t": 1681, "tick": 56, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 67.5, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1682, "tick": 56, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 137.2, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1682, "tick": 56, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 79.4, "connected_before": true, "registers": [296]}
+{"type": "read", "t": 1682, "tick": 56, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 181.9, "connected_before": true, "registers": [2307, 165, 4993]}
+{"type": "read", "t": 1683, "tick": 56, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 86.0, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6400, 9730, 514, 778, 256, 345]}
+{"type": "event", "t": 1683, "tick": 56, "event": "disconnected"}
+{"type": "tick", "tick": 56, "t": 1683, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3029.7, "connects_in_tick": 1}
+{"type": "event", "t": 1710, "tick": 57, "event": "connected"}
+{"type": "read", "t": 1710, "tick": 57, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 268.2, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1710, "tick": 57, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 118.6, "connected_before": true, "registers": [6394]}
+{"type": "read", "t": 1711, "tick": 57, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 150.8, "connected_before": true, "registers": [361, 50, 0, 0, 400, 0, 0, 811, 50, 95, 361, 373, 361]}
+{"type": "event", "t": 1711, "tick": 57, "event": "disconnected"}
+{"type": "tick", "tick": 57, "t": 1711, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 1140.9, "connects_in_tick": 1}
+{"type": "event", "t": 1740, "tick": 58, "event": "connected"}
+{"type": "read", "t": 1740, "tick": 58, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 189.3, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1740, "tick": 58, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.7, "connected_before": true, "registers": [6387]}
+{"type": "read", "t": 1741, "tick": 58, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 157.0, "connected_before": true, "registers": [334, 336, 0, 0, 400, 0, 0, 1070, 336, 381, 334, 346, 334]}
+{"type": "read", "t": 1741, "tick": 58, "bucket": "MEDIUM", "label": "working_mode", "address": "0x4004", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 80.3, "connected_before": true, "registers": [2]}
+{"type": "read", "t": 1742, "tick": 58, "bucket": "MEDIUM", "label": "error_count", "address": "0x400F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 70.7, "connected_before": true, "registers": [7]}
+{"type": "read", "t": 1742, "tick": 58, "bucket": "MEDIUM", "label": "radiator_temp", "address": "0x4010", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 76.9, "connected_before": true, "registers": [296]}
+{"type": "read", "t": 1742, "tick": 58, "bucket": "MEDIUM", "label": "grid_l1_status", "address": "0x4031", "count": 3, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 139.3, "connected_before": true, "registers": [2304, 165, 4994]}
+{"type": "read", "t": 1743, "tick": 58, "bucket": "MEDIUM", "label": "bms_block", "address": "0xA000", "count": 18, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 111.8, "connected_before": true, "registers": [1, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6387, 9730, 513, 780, 256, 345]}
+{"type": "event", "t": 1743, "tick": 58, "event": "disconnected"}
+{"type": "tick", "tick": 58, "t": 1743, "ok": true, "aborted_by": null, "buckets": ["HIGH", "MEDIUM"], "duration_ms": 3011.1, "connects_in_tick": 1}
+{"type": "event", "t": 1770, "tick": 59, "event": "connected"}
+{"type": "read", "t": 1770, "tick": 59, "bucket": "HIGH", "label": "bat_power", "address": "0x406D", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 186.4, "connected_before": false, "registers": [400]}
+{"type": "read", "t": 1770, "tick": 59, "bucket": "HIGH", "label": "bat_soc", "address": "0x406F", "count": 1, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 71.3, "connected_before": true, "registers": [6380]}
+{"type": "read", "t": 1771, "tick": 59, "bucket": "HIGH", "label": "power_block", "address": "0x4099", "count": 13, "attempt": 1, "outcome": "ok", "error": null, "duration_ms": 115.9, "connected_before": true, "registers": [307, 215, 0, 0, 400, 0, 0, 922, 215, 260, 307, 319, 307]}
+{"type": "event", "t": 1771, "tick": 59, "event": "disconnected"}
+{"type": "tick", "tick": 59, "t": 1771, "ok": true, "aborted_by": null, "buckets": ["HIGH"], "duration_ms": 977.0, "connects_in_tick": 1}

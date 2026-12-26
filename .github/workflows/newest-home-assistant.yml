@@ -1,0 +1,80 @@
+name: Newest Home Assistant
+
+# uv.lock pins Home Assistant, so the normal tests cannot notice that a new version breaks
+# something. This one installs the newest version, and also the newest beta when there is
+# one, a week before everyone gets it.
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: ${{ matrix.channel }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - channel: stable
+            newest: .info.version
+          - channel: stable or beta
+            newest: >-
+              .releases | to_entries | map(select(.value | length > 0))
+              | max_by(.value[0].upload_time_iso_8601).key
+    env:
+      UV_PYTHON: "3.14"
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      # The test tools have the same version number as the Home Assistant they are for.
+      - name: Find the newest version
+        id: newest
+        env:
+          NEWEST: ${{ matrix.newest }}
+        run: |
+          set -o pipefail
+          version=$(curl -fsSL --retry 3 https://pypi.org/pypi/pytest-homeassistant/json | jq -er "$NEWEST")
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Home Assistant $version" >> "$GITHUB_STEP_SUMMARY"
+
+      # Asking for the exact version makes this fail, instead of testing an older one, when
+      # Home Assistant needs a newer Python.
+      - name: Install it
+        env:
+          VERSION: ${{ steps.newest.outputs.version }}
+        run: |
+          set -o pipefail
+          uv venv
+          uv export --locked --only-group dev --no-hashes --no-annotate \
+            | grep -E '^(mypy|pytest-cov)==' > "$RUNNER_TEMP/tools.txt"
+          uv pip install "pytest-homeassistant[bluetooth]==$VERSION" -r "$RUNNER_TEMP/tools.txt"
+          # What Home Assistant itself would install for the integrations that the tests use.
+          components=$(.venv/bin/python -c 'import homeassistant.components as c; print(c.__path__[0])')
+          jq -r '.requirements[]' "$components/modbus/manifest.json" "$components/recorder/manifest.json" \
+            > "$RUNNER_TEMP/requirements.txt"
+          uv pip install -r "$RUNNER_TEMP/requirements.txt"
+
+      - name: Run the tests
+        id: tests
+        run: .venv/bin/pytest
+
+      - name: Run mypy
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        run: .venv/bin/mypy

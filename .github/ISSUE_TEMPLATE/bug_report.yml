@@ -1,0 +1,68 @@
+name: Informar de un fallo
+description: Algo no funciona como debería. You can also write in English.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por avisar. **Todo lo que escribas o adjuntes aquí es público.**
+
+        Antes de seguir, mira [Problemas frecuentes](https://github.com/mactron254/home-assistant-saj-as1#problemas-frecuentes).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Qué pasa
+      description: Qué ves, qué esperabas ver y desde cuándo. Si aparece un mensaje de error, cópialo tal cual.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Fichero de diagnósticos
+      description: |
+        En **Configuración > Dispositivos y servicios > SAJ AS1**, abre el menú de la entrada, elige **Descargar diagnósticos** y arrastra aquí el fichero.
+
+        No incluye la dirección del AIO3, el número de serie ni el código de producto. Sí incluye las últimas lecturas de la batería.
+
+        Si no has llegado a configurar la integración, escribe «No tengo entrada».
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Versión de Home Assistant
+      description: Está en **Configuración > Acerca de**.
+      placeholder: 2026.12.3
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de la integración
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Modelo del equipo
+      description: El que pone en su etiqueta. No escribas el número de serie.
+      placeholder: AS1-3KS-5.1
+  - type: textarea
+    id: logs
+    attributes:
+      label: Registro
+      description: |
+        Las líneas de `custom_components.saj_as1`, si las hay.
+
+        **No pegues líneas de `tmodbus`:** contienen el número de serie de tu batería.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Antes de enviar
+      options:
+        - label: La integración anterior, `saj_as1_modbus`, está deshabilitada o no la tengo, y ningún otro programa lee el AIO3 por Modbus.
+          required: true
+        - label: He comprobado que no aparece el número de serie ni ningún otro dato que no quiera publicar.
+          required: true
