@@ -112,7 +112,7 @@ async def test_each_battery_has_its_own_device_and_entities(
         assert {entity.device_id for entity in entities} == {devices[0].id}
         assert all(entity.unique_id.startswith(f"{serial}_") for entity in entities)
         unique_ids.append({entity.unique_id for entity in entities})
-    assert len(unique_ids[0]) == len(unique_ids[1]) == 44
+    assert len(unique_ids[0]) == len(unique_ids[1]) == 46
     assert unique_ids[0].isdisjoint(unique_ids[1])
 
     assert power(hass, FIRST_POWER) == "-1500"

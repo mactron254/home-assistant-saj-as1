@@ -33,6 +33,7 @@ from .api import (
     ConfigData,
     DayEnergy,
     HighData,
+    LearnedCapacity,
     LowData,
     MediumData,
     TimeLeft,
@@ -279,6 +280,20 @@ TIME_LEFT_SENSORS: tuple[SajAs1SensorEntityDescription[TimeLeft], ...] = (
     ),
 )
 
+CAPACITY_SENSORS: tuple[SajAs1SensorEntityDescription[LearnedCapacity], ...] = (
+    # Unknown until the battery has been through a long discharge.
+    SajAs1SensorEntityDescription(
+        key="learned_capacity",
+        translation_key="learned_capacity",
+        device_class=SensorDeviceClass.ENERGY_STORAGE,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        state_class=SensorStateClass.MEASUREMENT,
+        entity_category=EntityCategory.DIAGNOSTIC,
+        suggested_display_precision=2,
+        value_fn=lambda values: values.discharge,
+    ),
+)
+
 MEDIUM_SENSORS: tuple[SajAs1SensorEntityDescription[MediumData], ...] = (
     SajAs1DiagnosticSensorEntityDescription(
         key="working_mode",
@@ -407,6 +422,10 @@ async def async_setup_entry(
             *(
                 SajAs1Sensor(coordinator, d, lambda data: data.time_left)
                 for d in TIME_LEFT_SENSORS
+            ),
+            *(
+                SajAs1Sensor(coordinator, d, lambda data: data.capacity)
+                for d in CAPACITY_SENSORS
             ),
             *(
                 SajAs1Sensor(coordinator, d, lambda data: data.medium)

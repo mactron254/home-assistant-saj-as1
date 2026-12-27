@@ -11,7 +11,7 @@ from custom_components.saj_as1.api import Bucket
 from custom_components.saj_as1.const import LOGGER
 from homeassistant.components.sensor import SensorEntity
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import STATE_UNAVAILABLE
+from homeassistant.const import STATE_ON, STATE_UNAVAILABLE
 from homeassistant.core import Event, EventStateChangedData, HomeAssistant, callback
 from homeassistant.helpers.event import async_track_state_change_event
 
@@ -67,7 +67,10 @@ async def test_a_long_outage_makes_everything_unavailable(
     await setup_entry(hass, config_entry)
     aio3.go_silent(error)  # type: ignore[arg-type]
     await pass_polls(hass, freezer, 3)
-    assert {state.state for state in hass.states.async_all()} == {STATE_UNAVAILABLE}
+    # Whether changes are allowed does not come from the battery.
+    states = {state.entity_id: state.state for state in hass.states.async_all()}
+    assert states.pop("switch.saj_as1_allow_changes") == STATE_ON
+    assert set(states.values()) == {STATE_UNAVAILABLE}
 
     await pass_polls(hass, freezer, 5)
     assert len(messages(caplog)) == 1

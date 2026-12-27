@@ -5,6 +5,7 @@ library, never Home Assistant or the rest of the integration.
 """
 
 from .backoff import BackoffPolicy
+from .capacity import CapacityMemory, LearnedCapacity, LevelReading
 from .client import PollResult, SajAs1Client
 from .counters import CounterMemory
 from .day import DayMemory
@@ -63,6 +64,7 @@ __all__ = [
     "Block",
     "BlockReadError",
     "Bucket",
+    "CapacityMemory",
     "ChangeFailedError",
     "ChangeFailure",
     "ConfigData",
@@ -73,6 +75,8 @@ __all__ = [
     "ForbiddenWriteError",
     "HighData",
     "InvalidSlotError",
+    "LearnedCapacity",
+    "LevelReading",
     "LowData",
     "MediumData",
     "ModbusResponseError",

@@ -24,12 +24,14 @@ from homeassistant.util import dt as dt_util
 from .api import (
     BlockReadError,
     Bucket,
+    CapacityMemory,
     ConfigData,
     CounterMemory,
     DayEnergy,
     DayMemory,
     DeviceIdentity,
     HighData,
+    LearnedCapacity,
     LowData,
     MediumData,
     SajAs1Client,
@@ -40,7 +42,14 @@ from .api import (
     TimeLeft,
     estimate_time_left,
 )
-from .const import DOMAIN, LOGGER, MAX_AGE, MAX_SILENCE, SCAN_INTERVAL
+from .const import (
+    CONF_ALLOW_CHANGES,
+    DOMAIN,
+    LOGGER,
+    MAX_AGE,
+    MAX_SILENCE,
+    SCAN_INTERVAL,
+)
 from .errors import explain_failed_change
 from .identity import is_battery_of
 from .storage import CounterStore
@@ -65,7 +74,8 @@ class SajAs1Data:
         low: Lifetime energy counters.
         day: The local day of ``energy_today``.
         energy_today: What the totals of ``low`` have grown that day.
-        time_left: Worked out from ``high``, ``medium`` and ``config``.
+        capacity: What has been learned so far. It does not get old.
+        time_left: Worked out from ``high``, ``medium``, ``config`` and ``capacity``.
 
     """
 
@@ -75,6 +85,7 @@ class SajAs1Data:
     low: LowData | None
     day: date
     energy_today: DayEnergy | None
+    capacity: LearnedCapacity
     time_left: TimeLeft | None
 
 
@@ -104,6 +115,7 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
         counter_store: CounterStore,
         counter_memory: CounterMemory | None,
         day_memory: DayMemory | None,
+        capacity_memory: CapacityMemory | None,
     ) -> None:
         """Initialize the coordinator.
 
@@ -122,6 +134,7 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
             UnitTransport(unit),
             counter_memory=counter_memory,
             day_memory=day_memory,
+            capacity_memory=capacity_memory,
             clock=monotonic,
             local_time=dt_util.now,
         )
@@ -133,6 +146,11 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
         self._read_at: dict[Bucket, float] = {}
         self._outdated: frozenset[Bucket] = frozenset()
         self._changes: set[asyncio.Task[None]] = set()
+
+    @property
+    def changes_allowed(self) -> bool:
+        """Whether the user lets Home Assistant change the settings."""
+        return bool(self.config_entry.options.get(CONF_ALLOW_CHANGES, False))
 
     def age(self, bucket: Bucket) -> float | None:
         """Return the seconds since a bucket was last read, or None if it never was."""
@@ -189,6 +207,10 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
             HomeAssistantError: What went wrong, for the user to read.
 
         """
+        if not self.changes_allowed:
+            raise ServiceValidationError(
+                translation_domain=DOMAIN, translation_key="changes_not_allowed"
+            )
         change = self.hass.async_create_task(
             self._async_change_settings(plan, with_slots=with_slots),
             f"{self.name}: change settings",
@@ -239,6 +261,7 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
         config = None if Bucket.CONFIG in outdated else last.config
         low = None if Bucket.LOW in outdated else last.low
         day = dt_util.now().date()
+        capacity = self.client.learned_capacity
         return SajAs1Data(
             high=high,
             medium=medium,
@@ -246,8 +269,9 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
             low=low,
             day=day,
             energy_today=self.client.energy_on(day) if low else None,
+            capacity=capacity,
             time_left=estimate_time_left(
-                self.client.average_battery_power, high, medium, config
+                self.client.average_battery_power, high, medium, config, capacity
             )
             if high and medium
             else None,
@@ -273,10 +297,12 @@ class SajAs1Coordinator(DataUpdateCoordinator[SajAs1Data]):
                 self._read_at[bucket] = now
 
     async def _store_counters(self) -> None:
-        """Store what the library knows about the counters, if they were read."""
+        """Store what the library has learned from the counters, if they were read."""
         counters, day = self.client.counter_memory, self.client.day_memory
         if counters and day and counters is not self._stored:
-            await self._counter_store.async_save(counters, day)
+            await self._counter_store.async_save(
+                counters, day, self.client.capacity_memory
+            )
             self._stored = counters
 
     def _log_changes(self, outdated: frozenset[Bucket]) -> None:

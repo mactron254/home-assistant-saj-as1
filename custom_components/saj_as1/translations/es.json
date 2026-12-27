@@ -228,6 +228,9 @@
       "grid_voltage": {
         "name": "Tensión de la red"
       },
+      "learned_capacity": {
+        "name": "Capacidad real de la batería"
+      },
       "load_power": {
         "name": "Potencia de consumo"
       },
@@ -303,6 +306,11 @@
           "waiting": "En espera"
         }
       }
+    },
+    "switch": {
+      "allow_changes": {
+        "name": "Permitir cambios"
+      }
     }
   },
   "exceptions": {
@@ -323,6 +331,9 @@
     },
     "changed_meanwhile": {
       "message": "La batería ha cambiado mientras editabas, quizá desde la aplicación de SAJ, y no se ha guardado nada. Pulsa Descartar para ver lo que tiene ahora, o Guardar otra vez para dejar lo que ves aquí."
+    },
+    "changes_not_allowed": {
+      "message": "Los cambios en la batería están desactivados. Para permitirlos, enciende «Permitir cambios» en la página del dispositivo."
     },
     "charge_and_discharge_overlap": {
       "message": "La franja de carga {charge} y la de descarga {discharge} se pisan. La batería no puede cargar y descargar a la vez."

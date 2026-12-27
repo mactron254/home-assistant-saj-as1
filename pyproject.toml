@@ -1,6 +1,6 @@
 [project]
 name = "home-assistant-saj-as1"
-version = "0.2.1"
+version = "1.0.0"
 description = "Home Assistant integration for the SAJ AS1 battery behind an AIO3 WiFi stick"
 readme = "README.md"
 requires-python = ">=3.14.2"

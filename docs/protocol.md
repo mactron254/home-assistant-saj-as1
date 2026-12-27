@@ -78,6 +78,8 @@ It goes like this, with no poll and no other change in between:
 6. It puts them in use.
 7. It writes the user mode, if it changes.
 
+The integration only calls it while the switch "Allow changes" is on. It is off until the user turns it on, and it is kept in the options of the entry. A change that has already begun goes on if it is turned off.
+
 After each step from 4 to 7 it reads everything again, and only goes on if the device holds what was written. So the device never follows a slot that is half written, nor a new mode with the old slots. A change of one single register, such as the power of a slot, goes straight from the old value to the new one, without steps 4 and 6.
 
 | | |
@@ -372,13 +374,25 @@ To see what they do at midnight, compare `device_day` and `energy_today` in the 
 
 `api/time_left.py` works it out from what is already read:
 
-- **Capacity:** 5.12 kWh × `battery_count` × `battery_soh`. A module is 100 Ah at 51.2 V. `0xA001` has 100 with one module, but SAJ's document does not say whether it is the sum with more of them, so it is not used. Neither is the state of health of the other modules, in `0xA013`, `0xA019` and `0xA01F`: it would take a longer request.
+- **Capacity:** the one that has been [learned](#learned-capacity), a different one for each direction. Until then, 5.12 kWh × `battery_count` × `battery_soh`. A module is 100 Ah at 51.2 V. `0xA001` has 100 with one module, but SAJ's document does not say whether it is the sum with more of them, so it is not used. Neither is the state of health of the other modules, in `0xA013`, `0xA019` and `0xA01F`: it would take a longer request.
 - **Until it is full:** capacity × (100 % − `battery_soc`) / power.
 - **Until the minimum:** capacity × (`battery_soc` − `minimum_soc`) / power. It is 0 below the minimum.
 - **Power:** the average of `battery_power` in the last 10 minutes, only with the readings in the same direction as the last one. If a kettle turns a charge into a discharge for three minutes, the average of both would be close to 0, and the time left would shoot up.
 - **Idle:** below 30 W there is no time left to show. In the runs the device gave exactly 0 while it was idle, and more than 40 W the rest of the time.
 
-It does not know that the charge slows down near the end, nor the losses. And it takes the word of the device for its state of health, so with a battery that no longer holds its charge the time is too long.
+It does not know that the charge slows down near the end, nor the losses. Until the capacity has been learned, it takes the word of the device for its state of health, so with a battery that no longer holds its charge the time is too long. A worn battery may also give most of its energy in the first half, and then the time is too long even with the learned capacity.
+
+### Learned capacity
+
+`api/capacity.py` compares `battery_soc` with the counters of the battery, `total_battery_charge_energy` and `total_battery_discharge_energy`:
+
+- **A charge or a discharge** goes from the point where the level turned to the next one. The level has to go back 5 % to be over.
+- **It counts if the level moved at least 50 %.** Then the capacity is the energy that went in, less the one that came out, divided by that part.
+- **Charges and discharges are apart.** The battery takes more than it gives.
+- **The result is the median of the last 5** of each.
+- **A run is thrown away** if more than an hour goes by between two readings, or if a counter goes down or jumps.
+
+Home Assistant keeps it in `.storage/saj_as1.<entry ID>.capacity`, because it takes days to learn. It is deleted with the entry.
 
 ### Identity
 

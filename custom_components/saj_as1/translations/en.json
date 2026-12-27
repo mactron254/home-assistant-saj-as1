@@ -228,6 +228,9 @@
       "grid_voltage": {
         "name": "Grid voltage"
       },
+      "learned_capacity": {
+        "name": "Real battery capacity"
+      },
       "load_power": {
         "name": "Load power"
       },
@@ -303,6 +306,11 @@
           "waiting": "Waiting"
         }
       }
+    },
+    "switch": {
+      "allow_changes": {
+        "name": "Allow changes"
+      }
     }
   },
   "exceptions": {
@@ -323,6 +331,9 @@
     },
     "changed_meanwhile": {
       "message": "The battery has changed while you were editing, perhaps from SAJ's app, so nothing has been saved. Discard to see what it has now, or save again to replace it with what you see here."
+    },
+    "changes_not_allowed": {
+      "message": "Changes to the battery are off. To allow them, turn on “Allow changes” on the page of the device."
     },
     "charge_and_discharge_overlap": {
       "message": "Charge slot {charge} and discharge slot {discharge} overlap. The battery cannot charge and discharge at the same time."

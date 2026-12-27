@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import TYPE_CHECKING
 
+from .capacity import LearnedCapacity
+
 if TYPE_CHECKING:
     from .models import ConfigData, HighData, MediumData
 
@@ -18,6 +20,8 @@ AVERAGED_TIME = 600.0
 """Seconds of readings that are averaged."""
 
 _FULL = 100
+
+_NOTHING_LEARNED = LearnedCapacity()
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -88,20 +92,27 @@ def battery_state(power: int) -> BatteryState:
 
 
 def estimate_time_left(
-    power: float | None, high: HighData, medium: MediumData, config: ConfigData | None
+    power: float | None,
+    high: HighData,
+    medium: MediumData,
+    config: ConfigData | None,
+    learned: LearnedCapacity = _NOTHING_LEARNED,
 ) -> TimeLeft:
     """Return the time left at this power, the one of ``RecentPower``.
 
-    It takes the word of the device for its state of health, and the one of the first
-    module for all of them. A worn battery that gives less than that runs out sooner.
+    Until the capacity has been learned, it takes the word of the device for its state
+    of health, and the one of the first module for all of them. A worn battery that
+    gives less than that runs out sooner.
     """
-    capacity = MODULE_CAPACITY * medium.battery_count * medium.battery_soh / _FULL
-    if power is None or not capacity:
+    nominal = MODULE_CAPACITY * medium.battery_count * medium.battery_soh / _FULL
+    if power is None or not nominal:
         return TimeLeft()
     if power < 0:
+        capacity = learned.charge or nominal
         return TimeLeft(charge=_hours(capacity, _FULL - high.battery_soc, -power))
     if config is None or config.minimum_soc > _FULL:
         return TimeLeft()
+    capacity = learned.discharge or nominal
     percent = high.battery_soc - config.minimum_soc
     return TimeLeft(discharge=_hours(capacity, percent, power))
 

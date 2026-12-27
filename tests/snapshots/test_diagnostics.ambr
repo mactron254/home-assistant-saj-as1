@@ -1,6 +1,7 @@
 # serializer version: 1
 # name: test_diagnostics
   dict({
+    'changes_allowed': True,
     'consecutive_connection_failures': 0,
     'counter_readings_held_back': 0,
     'energy_lost_by_the_device': dict({
@@ -105,6 +106,10 @@
         'slave_faults_2': 0,
         'working_mode': 2,
       }),
+    }),
+    'learned_capacity': dict({
+      'charge': None,
+      'discharge': None,
     }),
     'requests_for_the_slots': 1,
     'seconds_since_last_read': dict({

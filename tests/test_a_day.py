@@ -165,12 +165,12 @@ async def test_a_night_without_the_device(
     time.add_outage(HOUR, 9 * HOUR)
     await time.run_until(9 * HOUR)
 
-    assert states[STATE_UNAVAILABLE] == 27
+    assert states[STATE_UNAVAILABLE] == 28
     assert aio3.links == links
     assert in_use(hass) == before
 
     await time.run_until(10 * HOUR)
-    assert states[STATE_UNAVAILABLE] == 27
+    assert states[STATE_UNAVAILABLE] == 28
     assert in_use(hass) == before
     messages = [r.getMessage() for r in caplog.records if r.name == LOGGER.name]
     assert len(messages) == 2

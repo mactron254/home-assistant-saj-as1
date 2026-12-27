@@ -11,7 +11,7 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.typing import MockHAClientWebSocket, WebSocketGenerator
 
-from custom_components.saj_as1.const import CONF_UNIT_ID, DOMAIN
+from custom_components.saj_as1.const import CONF_ALLOW_CHANGES, CONF_UNIT_ID, DOMAIN
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
@@ -23,6 +23,7 @@ from .test_services import CHARGE_1, DISCHARGE_1
 
 NOW = {
     "available": True,
+    "allowed": True,
     "mode": "self_use",
     "charge": [CHARGE_1],
     "discharge": [DISCHARGE_1],
@@ -149,7 +150,7 @@ async def test_saving_everything_at_once(
     assert answer["success"]
     # In a single event, with the mode as the last thing to be written.
     assert aio3.writes[-1] == (0x3371, 2)
-    assert await subscribe(client) == {"available": True, **new}
+    assert await subscribe(client) == NOW | new
 
 
 @pytest.mark.parametrize(
@@ -240,6 +241,7 @@ async def test_which_battery(
         title="Second",
         unique_id=OTHER_SERIAL,
         data={CONF_HOST: "second.example", CONF_PORT: PORT, CONF_UNIT_ID: UNIT_ID},
+        options={CONF_ALLOW_CHANGES: True},
     )
     await setup_entry(hass, second_entry)
     [device] = dr.async_entries_for_config_entry(device_registry, second_entry.entry_id)

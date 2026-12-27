@@ -18,6 +18,7 @@ const DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
 const SLOT_COUNT = 7;
 const RATED_POWER = 3000;
 const POWER_STEP = 30;
+const DAY = 24 * 60;
 
 const RETRY_DELAY = 10_000;
 const SAVED_NOTICE = 6_000;
@@ -38,6 +39,7 @@ const TEXTS = {
     discharge: "Discharge",
     slots_waiting: "The battery only follows its slots in the time of use mode.",
     slots_not_readable: "This battery does not let its slots be read. The mode can be changed.",
+    week: "The week. Below is each slot, with its hours and its power.",
     none: "No slots",
     add: "Add",
     add_charge: "Add a charge slot",
@@ -61,6 +63,7 @@ const TEXTS = {
     saving: "Saving to the battery. It can take from a few seconds to a couple of minutes.",
     saved: "Saved. The battery has confirmed it.",
     loading: "Loading…",
+    not_allowed: "Changes are off. To save, turn on “Allow changes” on the page of the battery.",
     unavailable: "The battery is not answering right now. You can save when it is back.",
     changed: "The battery has changed while you were editing. Discard to see what it has now, or save to replace it with what you see here.",
     fix: "There is something to put right before saving.",
@@ -76,6 +79,7 @@ const TEXTS = {
     editor_device: "Battery",
     editor_device_help: "Only needed if you have more than one.",
     editor_title: "Title",
+    editor_hide_title: "Hide the title",
     description: "Mode of the battery and its charge and discharge slots",
   },
   es: {
@@ -93,6 +97,7 @@ const TEXTS = {
     discharge: "Descarga",
     slots_waiting: "La batería solo sigue sus franjas en el modo Por horario.",
     slots_not_readable: "Esta batería no deja leer sus franjas. El modo sí se puede cambiar.",
+    week: "La semana. Debajo está cada franja, con sus horas y su potencia.",
     none: "Ninguna franja",
     add: "Añadir",
     add_charge: "Añadir una franja de carga",
@@ -116,6 +121,7 @@ const TEXTS = {
     saving: "Guardando en la batería. Puede tardar desde unos segundos hasta un par de minutos.",
     saved: "Guardado. La batería lo ha confirmado.",
     loading: "Cargando…",
+    not_allowed: "Los cambios están desactivados. Para guardar, enciende «Permitir cambios» en la página de la batería.",
     unavailable: "La batería no responde ahora mismo. Podrás guardar cuando vuelva.",
     changed: "La batería ha cambiado mientras editabas. Pulsa Descartar para ver lo que tiene ahora, o Guardar para dejar lo que ves aquí.",
     fix: "Hay algo que corregir antes de guardar.",
@@ -131,11 +137,14 @@ const TEXTS = {
     editor_device: "Batería",
     editor_device_help: "Solo hace falta si tienes más de una.",
     editor_title: "Título",
+    editor_hide_title: "Ocultar el título",
     description: "Modo de la batería y sus franjas de carga y descarga",
   },
 };
 
 // Shapes from Material Design Icons (Apache 2.0), the ones of Home Assistant.
+const EDITOR_LABELS = { device_id: "editor_device", title: "editor_title", hide_title: "editor_hide_title" };
+
 const ICONS = {
   self_use:
     "M3.33 16H11V13H4L3.33 16M13 16H20.67L20 13H13V16M21.11 18H13V22H22L21.11 18M2 22H11V18H2.89L2 22M11 8H13V11H11V8M15.76 7.21L17.18 5.79L19.3 7.91L17.89 9.33L15.76 7.21M4.71 7.91L6.83 5.79L8.24 7.21L6.12 9.33L4.71 7.91M3 2H6V4H3V2M18 2H21V4H18V2M12 7C14.76 7 17 4.76 17 2H7C7 4.76 9.24 7 12 7Z",
@@ -153,12 +162,18 @@ const ICONS = {
     "M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19M8,9H16V19H8V9M15.5,4L14.5,3H9.5L8.5,4H5V6H19V4H15.5Z",
 };
 
+/**
+ * The sizes, the corners and the colors are the ones that Home Assistant and its theme give
+ * to their own cards, so that it looks like the ones around it. It only looks at its own
+ * width, because the same phone or computer has wide and narrow places for a card.
+ */
 const STYLES = `
   :host {
     --soft: color-mix(in srgb, var(--primary-text-color) 7%, transparent);
+    --faint: color-mix(in srgb, var(--primary-text-color) 16%, transparent);
     --line: color-mix(in srgb, var(--primary-text-color) 45%, transparent);
-    --chosen: color-mix(in srgb, var(--primary-color) 22%, transparent);
-    --corner: 12px;
+    --corner: min(var(--ha-card-border-radius, 12px), 14px);
+    --tint: var(--primary-color);
     display: block;
     height: 100%;
   }
@@ -167,16 +182,19 @@ const STYLES = `
     color: var(--primary-text-color);
     container-type: inline-size;
     display: block;
+    font-size: var(--ha-font-size-m, 14px);
     height: 100%;
-    padding: 16px;
+    line-height: 1.43;
   }
+  .body { padding: 12px; }
   [hidden] { display: none !important; }
-  h2, h3, p, ul, fieldset, legend { border: 0; margin: 0; padding: 0; }
-  h2 { font-size: 1.15rem; font-weight: 500; line-height: 1.4; margin-bottom: 12px; }
-  h3 { align-items: center; display: flex; flex: 1; font-size: 1rem; font-weight: 500; gap: 8px; }
+  h2, h3, p, ul, fieldset, legend, figure { border: 0; margin: 0; padding: 0; }
+  h2, h3 { font-size: var(--ha-font-size-l, 16px); font-weight: 500; line-height: 1.5; }
+  h2 { margin-bottom: 8px; }
+  h3 { align-items: center; display: flex; flex: 1; gap: 8px; }
   ul { display: grid; gap: 8px; list-style: none; }
   fieldset { min-width: 0; }
-  svg { fill: currentColor; flex: none; height: 22px; width: 22px; }
+  svg { fill: currentColor; flex: none; height: 24px; width: 24px; }
   button, input { color: inherit; font: inherit; }
   button {
     align-items: center;
@@ -185,14 +203,14 @@ const STYLES = `
     border-radius: var(--corner);
     cursor: pointer;
     display: inline-flex;
+    font-weight: 500;
     gap: 8px;
     justify-content: center;
     min-height: 44px;
     padding: 0 12px;
+    touch-action: manipulation;
   }
-  button:hover { background: var(--soft); }
   button[aria-disabled="true"] { cursor: default; opacity: 0.5; }
-  button[aria-disabled="true"]:hover { background: none; }
   :focus-visible, label:has(input:focus-visible) {
     outline: 2px solid var(--primary-text-color);
     outline-offset: 2px;
@@ -200,24 +218,32 @@ const STYLES = `
   .hidden {
     clip-path: inset(50%);
     height: 1px;
+    margin: 0;
     overflow: hidden;
     position: absolute;
     white-space: nowrap;
     width: 1px;
   }
-  .note { color: var(--secondary-text-color); font-size: 0.875rem; line-height: 1.45; }
+  .note { color: var(--secondary-text-color); }
+
+  .self_use, .charge { --tint: var(--green-color); }
+  .time_of_use { --tint: var(--indigo-color); }
+  .backup, .discharge { --tint: var(--orange-color); }
 
   /* Modes and days: native controls that fill a label made to look like a button. */
   .choice {
     align-items: center;
-    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--tint) 8%, transparent);
+    border: 1px solid var(--faint);
     border-radius: var(--corner);
+    box-sizing: border-box;
     cursor: pointer;
     display: flex;
     justify-content: center;
     min-height: 44px;
     position: relative;
     text-align: center;
+    touch-action: manipulation;
   }
   .choice input {
     appearance: none;
@@ -227,65 +253,98 @@ const STYLES = `
     outline: none;
     position: absolute;
   }
-  .choice:hover { background: var(--soft); }
   .choice:has(input:checked) {
-    background: var(--chosen);
+    background: color-mix(in srgb, var(--tint) 45%, transparent);
     border-color: var(--primary-text-color);
-    box-shadow: inset 0 0 0 1px var(--primary-text-color);
   }
   .modes { display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .modes .choice {
     flex-direction: column;
-    font-size: 0.9rem;
+    font-weight: 500;
     gap: 4px;
     line-height: 1.25;
-    padding: 10px 4px;
+    min-height: 64px;
+    padding: 8px 2px;
   }
-  .mode-note { margin-top: 10px; }
-  .slots-note { margin-top: 16px; }
+  .overview .note { margin-top: 8px; }
 
-  .kind { margin-top: 16px; }
-  .kind header { align-items: center; display: flex; gap: 8px; margin-bottom: 4px; min-height: 44px; }
-  .add { font-weight: 500; }
+  /* The week. The two kinds differ in more than the color, for those who cannot tell it. */
+  .drawing { margin-top: 12px; }
+  .plan {
+    align-items: center;
+    column-gap: 8px;
+    display: grid;
+    font-size: var(--ha-font-size-s, 12px);
+    grid-template-columns: auto minmax(0, 1fr);
+    line-height: 16px;
+  }
+  .plan, .key { color: var(--secondary-text-color); }
+  .track { background: var(--soft); border-radius: 4px; height: 12px; overflow: hidden; position: relative; }
+  .quarter { background: var(--faint); inset-block: 0; position: absolute; width: 1px; }
+  .bar {
+    --edge: color-mix(in srgb, var(--tint) 60%, var(--primary-text-color));
+    background: var(--tint);
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    box-sizing: border-box;
+    inset-block: 0;
+    min-width: 3px;
+    position: absolute;
+  }
+  .bar.discharge { background: repeating-linear-gradient(135deg, var(--edge) 0 2px, transparent 2px 5px); }
+  .axis, .axis span { display: flex; font-variant-numeric: tabular-nums; justify-content: space-between; }
+  /* Without a width, each hour is centered under its mark. The ends stay inside. */
+  .axis span { justify-content: center; width: 0; }
+  .axis span:first-child { justify-content: flex-start; }
+  .axis span:last-child { justify-content: flex-end; }
+  .key { display: flex; flex-wrap: wrap; font-size: var(--ha-font-size-s, 12px); gap: 4px 16px; justify-content: flex-end; margin-top: 4px; }
+  .key span { align-items: center; display: flex; gap: 6px; }
+  .key .bar { height: 12px; position: static; width: 20px; }
+
+  .kind { margin-top: 8px; }
+  .kind header { align-items: center; display: flex; gap: 8px; min-height: 44px; }
+  .add { margin-inline-end: -4px; padding: 0 8px; }
   .add svg { height: 20px; width: 20px; }
 
-  .slot { border: 1px solid var(--divider-color); border-radius: var(--corner); }
+  /* A slot looks like the tiles of Home Assistant. */
+  .slot { border: 1px solid var(--faint); border-radius: var(--corner); }
   .slot.wrong { border-color: var(--error-color); }
   .summary {
-    gap: 12px;
+    gap: 10px;
     justify-content: flex-start;
-    min-height: 56px;
-    padding: 8px 12px;
+    min-height: 54px;
+    padding: 8px 10px;
     text-align: start;
     width: 100%;
   }
   .number {
     align-items: center;
-    background: var(--soft);
+    background: color-mix(in srgb, var(--tint) 25%, transparent);
     border-radius: 50%;
     display: flex;
     flex: none;
-    font-size: 0.875rem;
-    height: 28px;
+    height: 36px;
     justify-content: center;
-    width: 28px;
+    width: 36px;
   }
-  .what { display: grid; flex: 1; gap: 2px; min-width: 0; }
-  .hours { font-variant-numeric: tabular-nums; font-weight: 500; }
+  .what { display: grid; flex: 1; min-width: 0; }
+  .what .note { font-size: var(--ha-font-size-s, 12px); font-weight: 400; line-height: 16px; }
+  .hours { font-variant-numeric: tabular-nums; }
   .summary svg { transition: transform 150ms ease; }
   .summary[aria-expanded="true"] svg { transform: rotate(180deg); }
 
-  .fields { display: grid; gap: 16px; padding: 8px 12px 12px; }
-  .times { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .field { display: grid; font-size: 0.875rem; gap: 6px; }
+  .fields { display: grid; gap: 12px; padding: 4px 10px 10px; }
+  .times { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field { display: grid; gap: 4px; }
+  /* With less than 16 px, a phone zooms in when the user goes to write. */
   .box {
     align-items: center;
     background: var(--soft);
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: min(var(--corner), 10px);
     box-sizing: border-box;
     display: flex;
-    font-size: 1rem;
+    font-size: max(16px, var(--ha-font-size-l, 16px));
     min-height: 44px;
     padding: 0 10px;
   }
@@ -307,13 +366,13 @@ const STYLES = `
     outline: 2px solid var(--primary-text-color);
     outline-offset: 2px;
   }
-  .days legend { font-size: 0.875rem; margin-bottom: 6px; }
+  .days legend { margin-bottom: 4px; }
   .week { display: grid; gap: 4px; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .week .choice { border-radius: 8px; }
-  .last { align-items: end; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
-  .last .field { width: 9rem; }
+  .week .choice { border-radius: min(var(--corner), 10px); }
+  .last { align-items: end; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+  .last .field { width: 10.5rem; }
 
-  .problem, .alert { align-items: start; display: flex; font-size: 0.875rem; gap: 8px; line-height: 1.45; }
+  .problem, .alert { align-items: start; display: flex; gap: 8px; }
   .problem::before, .alert::before {
     background: var(--error-color);
     border-radius: 2px;
@@ -323,26 +382,54 @@ const STYLES = `
     margin-top: 0.1em;
     width: 4px;
   }
-  .problem { padding: 0 12px 12px; }
+  .problem { padding: 0 10px 10px; }
 
-  footer { border-top: 1px solid var(--divider-color); display: grid; gap: 8px; margin-top: 20px; padding-top: 12px; }
+  footer { border-top: 1px solid var(--faint); display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; }
   .messages { display: grid; gap: 8px; }
-  .buttons { display: flex; gap: 8px; justify-content: flex-end; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  /* The color of the text is the one that every theme makes easy to read. */
   .save {
-    background: var(--primary-color);
-    color: var(--text-primary-color);
-    font-weight: 500;
+    background: color-mix(in srgb, var(--primary-color) 45%, transparent);
+    border: 1px solid var(--primary-color);
     padding: 0 24px;
   }
-  .save:hover, .save[aria-disabled="true"]:hover { background: var(--primary-color); }
 
-  @container (max-width: 260px) {
+  /* Only with a mouse: on a touch screen, it would stay after the finger has gone. */
+  @media (hover: hover) {
+    button:not([aria-disabled="true"]):hover, .choice:not(:has(input:checked)):hover { background: var(--soft); }
+    .save:not([aria-disabled="true"]):hover { background: color-mix(in srgb, var(--primary-color) 60%, transparent); }
+  }
+
+  /* Half a section, or a very small phone. */
+  @container (max-width: 289px) {
     .modes, .times { grid-template-columns: minmax(0, 1fr); }
+    .modes .choice { flex-direction: row; gap: 10px; justify-content: flex-start; min-height: 44px; padding: 4px 10px; }
     .week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .last .field { width: 100%; }
+    .buttons button { flex: 1; }
+  }
+  @container (max-width: 219px) {
+    .add span, .number { display: none; }
+  }
+  @container (min-width: 290px) and (max-width: 339px) {
+    .modes .choice { font-size: var(--ha-font-size-s, 12px); }
+  }
+  @container (min-width: 400px) {
+    .body { padding: 16px; }
+  }
+  /* A wide section, or the only card of a view. */
+  @container (min-width: 600px) {
+    .modes .choice { flex-direction: row; gap: 10px; min-height: 56px; }
+    .kinds { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (min-width: 1000px) {
+    .settings { align-items: start; display: grid; gap: 32px; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+    .kind { margin-top: 0; }
   }
   @media (prefers-reduced-motion: reduce) { .summary svg { transition: none; } }
   @media (forced-colors: active) {
     .choice:has(input:checked) { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+    .bar { forced-color-adjust: none; }
   }
 `;
 
@@ -401,6 +488,24 @@ export const findProblems = (draft, base) => {
   }
   return problems;
 };
+
+/**
+ * Return what to draw for each day, from Monday: the slots that have their hours right,
+ * with where they start and how long they are as a percentage of the day.
+ */
+export const weekBars = (draft) =>
+  DAYS.map((day) =>
+    KINDS.flatMap((kind) =>
+      (draft[kind] ?? [])
+        .filter((slot) => slot.days.includes(day) && hasTimes(slot) && minutes(slot.end) > minutes(slot.start))
+        .map((slot) => ({
+          kind,
+          slot: slot.slot,
+          start: (minutes(slot.start) / DAY) * 100,
+          length: ((minutes(slot.end) - minutes(slot.start)) / DAY) * 100,
+        }))
+    )
+  );
 
 /** Create an element. Attributes that are functions are listeners. */
 const element = (tag, attributes = {}, ...children) => {
@@ -573,8 +678,9 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
       schema: [
         { name: "device_id", selector: { device: { integration: DOMAIN } } },
         { name: "title", selector: { text: {} } },
+        { name: "hide_title", selector: { boolean: {} } },
       ],
-      computeLabel: (field) => t(field.name === "title" ? "editor_title" : "editor_device"),
+      computeLabel: (field) => t(EDITOR_LABELS[field.name]),
       computeHelper: (field) => (field.name === "device_id" ? t("editor_device_help") : undefined),
     };
   }
@@ -598,6 +704,8 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
     this._base = null;
     this._draft = null;
     this._available = true;
+    // The user lets Home Assistant change the battery.
+    this._allowed = true;
     this._saving = false;
     this._saved = false;
     // The battery has changed under what the user was editing.
@@ -625,12 +733,14 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
     this._update();
   }
 
+  /** Return the height in units of 50 px, which a masonry view uses to share out the cards. */
   getCardSize() {
-    return 6;
+    const slots = KINDS.reduce((count, kind) => count + (this._draft?.[kind]?.length ?? 0), 0);
+    return Math.round(slots ? 8 + 1.2 * slots : 5);
   }
 
   getGridOptions() {
-    return { columns: 12, min_columns: 9, rows: "auto" };
+    return { columns: 12, min_columns: 6, rows: "auto" };
   }
 
   set hass(hass) {
@@ -717,10 +827,11 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
   }
 
   /** Take what the battery says, and keep on top of it what the user has edited. */
-  _receive({ available, ...data }) {
+  _receive({ available, allowed, ...data }) {
     this._loadError = "";
     this._available = available;
     if (available) {
+      this._allowed = allowed;
       const edited = this._draft ? this._editedParts() : [];
       if (!this._saving && edited.some((part) => !same(data[part], this._base[part]))) this._changed = true;
       const draft = clone(data);
@@ -738,7 +849,7 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
   }
 
   async _save() {
-    if (this._saving || !this._draft || !this._available) return;
+    if (this._saving || !this._draft || !this._available || !this._allowed) return;
     const edited = this._editedParts();
     if (!edited.length) return;
     const problems = findProblems(this._draft, this._base);
@@ -900,28 +1011,35 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
     this._modes = MODES.map((mode) =>
       element("input", { type: "radio", name: "mode", value: mode, change: () => this._chooseMode(mode) })
     );
-    this._modeNote = element("p", { class: "note mode-note", id: "mode-note" });
-    this._slotsNote = element("p", { class: "note slots-note" });
+    this._modeNote = element("p", { class: "note", id: "mode-note" });
+    this._slotsNote = element("p", { class: "note" });
+    this._week = this._buildWeek();
     this._kinds = Object.fromEntries(KINDS.map((kind) => [kind, this._buildKind(kind)]));
     this._settings = element(
       "fieldset",
-      {},
+      { class: "settings" },
       element(
         "div",
-        { class: "modes", role: "radiogroup", "aria-label": t("mode"), "aria-describedby": "mode-note" },
-        ...this._modes.map((input) =>
-          element("label", { class: "choice" }, input, icon(input.value), element("span", {}, t(input.value)))
-        )
+        { class: "overview" },
+        element(
+          "div",
+          { class: "modes", role: "radiogroup", "aria-label": t("mode"), "aria-describedby": "mode-note" },
+          ...this._modes.map((input) =>
+            element("label", { class: `choice ${input.value}` }, input, icon(input.value), element("span", {}, t(input.value)))
+          )
+        ),
+        this._modeNote,
+        this._slotsNote,
+        this._week.node
       ),
-      this._modeNote,
-      this._slotsNote,
-      ...KINDS.map((kind) => this._kinds[kind].node)
+      element("div", { class: "kinds" }, ...KINDS.map((kind) => this._kinds[kind].node))
     );
 
     this._status = element("p", { class: "note" });
     this._alert = element("p", { class: "alert" });
     this._discardButton = element("button", { type: "button", click: () => this._discard() }, t("discard"));
     this._saveButton = element("button", { type: "button", class: "save", click: () => this._save() }, t("save"));
+    this._buttons = element("div", { class: "buttons" }, this._discardButton, this._saveButton);
     this._footer = element(
       "footer",
       {},
@@ -931,12 +1049,56 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
         element("div", { role: "status" }, this._status),
         element("div", { role: "alert" }, this._alert)
       ),
-      element("div", { class: "buttons" }, this._discardButton, this._saveButton)
+      this._buttons
     );
     this.shadowRoot.replaceChildren(
       element("style", {}, STYLES),
-      element("ha-card", {}, this._title, this._loading, this._settings, this._footer)
+      element(
+        "ha-card",
+        {},
+        element("div", { class: "body" }, this._title, this._loading, this._settings, this._footer)
+      )
     );
+  }
+
+  /** Create the drawing of the week. For a screen reader, the slots below say it all. */
+  _buildWeek() {
+    const { t } = this;
+    const tracks = DAYS.map(() => element("div", { class: "track" }));
+    const node = element(
+      "figure",
+      { class: "drawing", role: "img", "aria-label": t("week") },
+      element(
+        "div",
+        { class: "plan" },
+        ...tracks.flatMap((track, index) => [element("span", {}, this.dayNames.narrow[index]), track]),
+        element("span"),
+        element("div", { class: "axis" }, ...[0, 6, 12, 18, 24].map((hour) => element("span", {}, String(hour))))
+      ),
+      element(
+        "div",
+        { class: "key" },
+        ...KINDS.map((kind) => element("span", {}, element("i", { class: `bar ${kind}` }), t(kind)))
+      )
+    );
+    return { node, tracks, shown: null };
+  }
+
+  _updateWeek(draft) {
+    const week = this._week;
+    const bars = weekBars(draft);
+    week.node.hidden = !bars.some((day) => day.length);
+    if (same(bars, week.shown)) return;
+    week.shown = bars;
+    week.tracks.forEach((track, index) => {
+      track.replaceChildren(
+        ...[25, 50, 75].map((place) => element("i", { class: "quarter", style: `inset-inline-start: ${place}%` })),
+        ...bars[index].map(({ kind, start, length }) =>
+          // A little shorter, so that two in a row can be told apart.
+          element("i", { class: `bar ${kind}`, style: `inset-inline-start: ${start}%; width: calc(${length}% - 1px)` })
+        )
+      );
+    });
   }
 
   _buildKind(kind) {
@@ -945,14 +1107,14 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
       "button",
       { type: "button", class: "add", "aria-label": t(`add_${kind}`), click: () => this.add(kind) },
       icon("add"),
-      t("add")
+      element("span", {}, t("add"))
     );
     const empty = element("p", { class: "note" });
     const full = element("p", { class: "note" }, t("full"));
     const list = element("ul", { "aria-labelledby": `${kind}-title` });
     const node = element(
       "section",
-      { class: "kind", "aria-labelledby": `${kind}-title` },
+      { class: `kind ${kind}`, "aria-labelledby": `${kind}-title` },
       element("header", {}, element("h3", { id: `${kind}-title` }, icon(kind), t(kind)), full, add),
       empty,
       list
@@ -966,10 +1128,12 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
     const { t } = this;
     const device = this._hass.devices?.[this._config.device_id];
     this._title.textContent = this._config.title || device?.name_by_user || device?.name || t("title");
+    // A screen reader still says it.
+    this._title.className = this._config.hide_title ? "hidden" : "";
 
     const draft = this._draft;
     this._settings.hidden = !draft;
-    this._footer.hidden = !draft;
+    if (!draft) this._footer.hidden = true;
     setText(this._loading, draft ? "" : this._loadError || t(this._available ? "loading" : "unavailable"));
     if (!draft) return;
 
@@ -982,19 +1146,32 @@ class SajAs1Card extends (globalThis.HTMLElement ?? class {}) {
     const waiting = readable && draft.mode !== "time_of_use" && KINDS.some((kind) => draft[kind].length);
     setText(this._slotsNote, readable ? (waiting ? t("slots_waiting") : "") : t("slots_not_readable"));
     const problems = readable ? findProblems(draft, this._base) : new Map();
+    this._updateWeek(draft);
     for (const kind of KINDS) this._updateKind(kind, draft[kind], problems);
 
     const edited = this._editedParts().length > 0;
     let status = "";
     if (this._saving) status = "saving";
     else if (!this._available) status = "unavailable";
+    else if (!this._allowed && edited) status = "not_allowed";
     else if (this._changed) status = "changed";
     else if (this._saved) status = "saved";
     else if (edited && !this._error) status = "unsaved";
     setText(this._status, status && t(status));
     setText(this._alert, this._error || (this._fix && problems.size ? t("fix") : ""));
+    this._showButtons(edited || this._saving);
+    this._footer.hidden = this._buttons.hidden && this._status.hidden && this._alert.hidden;
     this._discardButton.setAttribute("aria-disabled", String(!edited || this._saving));
-    this._saveButton.setAttribute("aria-disabled", String(!edited || this._saving || !this._available));
+    this._saveButton.setAttribute("aria-disabled", String(!edited || this._saving || !this._available || !this._allowed));
+  }
+
+  /** Show the buttons only when there is something to save, so that the card is shorter. */
+  _showButtons(shown) {
+    // Someone with a keyboard goes on from the mode, and not from the start of the page.
+    if (!shown && this._buttons.contains(this.shadowRoot.activeElement)) {
+      (this._modes.find((input) => input.checked) ?? this._modes[0]).focus({ preventScroll: true });
+    }
+    this._buttons.hidden = !shown;
   }
 
   _updateKind(kind, slots, problems) {

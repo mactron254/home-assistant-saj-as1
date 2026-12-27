@@ -81,6 +81,9 @@
       "grid_voltage": {
         "default": "mdi:flash-triangle-outline"
       },
+      "learned_capacity": {
+        "default": "mdi:battery-medium"
+      },
       "load_power": {
         "default": "mdi:home-lightning-bolt"
       },
@@ -154,6 +157,14 @@
           "self_check": "mdi:clipboard-check-outline",
           "update": "mdi:progress-download",
           "waiting": "mdi:pause-circle-outline"
+        }
+      }
+    },
+    "switch": {
+      "allow_changes": {
+        "default": "mdi:lock-open-variant",
+        "state": {
+          "off": "mdi:lock"
         }
       }
     }

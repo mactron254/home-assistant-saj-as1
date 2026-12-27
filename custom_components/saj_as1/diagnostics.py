@@ -30,6 +30,7 @@ async def async_get_config_entry_diagnostics(
         "identity": async_redact_data(asdict(identity), TO_REDACT)
         if identity
         else None,
+        "changes_allowed": coordinator.changes_allowed,
         "last_update_success": coordinator.last_update_success,
         # Only the type: the text of a connection error contains the host.
         "last_error": type(error).__name__ if error else None,
@@ -50,6 +51,8 @@ async def async_get_config_entry_diagnostics(
         "energy_lost_by_the_device": asdict(memory.lost) if memory else None,
         # The daily counters of the device are in the values below, in "device_day".
         "energy_today": asdict(energy_today) if energy_today else None,
+        # Until there is one, the time left takes a new battery and its state of health.
+        "learned_capacity": asdict(coordinator.data.capacity),
         "requests_for_the_slots": coordinator.client.slot_requests,
         "last_values": _last_values(coordinator.client.data),
     }

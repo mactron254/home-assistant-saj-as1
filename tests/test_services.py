@@ -11,6 +11,7 @@ from pytest_homeassistant.common import MockConfigEntry, MockUser
 
 from custom_components.saj_as1.api import Bucket
 from custom_components.saj_as1.const import (
+    CONF_ALLOW_CHANGES,
     CONF_UNIT_ID,
     DOMAIN,
     SajAs1Service,
@@ -405,6 +406,7 @@ async def test_several_batteries(
         title="Second",
         unique_id=OTHER_SERIAL,
         data={CONF_HOST: "second.example", CONF_PORT: PORT, CONF_UNIT_ID: UNIT_ID},
+        options={CONF_ALLOW_CHANGES: True},
     )
     await setup_entry(hass, second_entry)
     [device] = dr.async_entries_for_config_entry(device_registry, second_entry.entry_id)

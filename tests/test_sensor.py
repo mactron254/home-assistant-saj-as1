@@ -17,6 +17,7 @@ from .aio3 import FakeAio3
 from .common import setup_entry, state_of
 
 ENABLED_BY_DEFAULT = {
+    "allow_changes",
     "error",
     "battery_charge_power",
     "battery_discharge_power",
@@ -28,6 +29,7 @@ ENABLED_BY_DEFAULT = {
     "grid_export_power",
     "grid_import_power",
     "grid_power",
+    "learned_capacity",
     "load_power",
     "pv_power",
     "today_battery_charge_energy",

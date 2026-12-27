@@ -48,7 +48,7 @@ def test_the_check_sees_every_way_out(source: str, outside: set[str]) -> None:
 
 
 def test_only_the_standard_library_is_imported() -> None:
-    assert len(SOURCES) == 16
+    assert len(SOURCES) == 17
     found = {
         path.name: outside
         for path in SOURCES

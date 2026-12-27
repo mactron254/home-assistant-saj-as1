@@ -1,0 +1,51 @@
+# serializer version: 1
+# name: test_the_switch[switch.saj_as1_allow_changes-entry]
+  EntityRegistryEntrySnapshot({
+    'aliases': list([
+      None,
+    ]),
+    'area_id': None,
+    'capabilities': None,
+    'config_entry_id': <ANY>,
+    'config_subentry_id': None,
+    'device_class': None,
+    'device_id': <DeviceEntry identifiers=[('saj_as1', 'FAKE-SERIAL-0001')]>,
+    'disabled_by': None,
+    'domain': 'switch',
+    'entity_category': <EntityCategory.CONFIG: 'config'>,
+    'entity_id': 'switch.saj_as1_allow_changes',
+    'has_entity_name': True,
+    'hidden_by': None,
+    'icon': None,
+    'id': <ANY>,
+    'labels': set({
+    }),
+    'name': None,
+    'object_id_base': 'Allow changes',
+    'options': dict({
+    }),
+    'original_device_class': None,
+    'original_icon': None,
+    'original_name': 'Allow changes',
+    'platform': 'saj_as1',
+    'previous_unique_id': None,
+    'suggested_object_id': None,
+    'supported_features': 0,
+    'translation_key': 'allow_changes',
+    'unique_id': 'FAKE-SERIAL-0001_allow_changes',
+    'unit_of_measurement': None,
+  })
+# ---
+# name: test_the_switch[switch.saj_as1_allow_changes-state]
+  StateSnapshot({
+    'attributes': ReadOnlyDict({
+      <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'SAJ AS1 Allow changes',
+    }),
+    'context': <ANY>,
+    'entity_id': 'switch.saj_as1_allow_changes',
+    'last_changed': <ANY>,
+    'last_reported': <ANY>,
+    'last_updated': <ANY>,
+    'state': 'on',
+  })
+# ---

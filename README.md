@@ -6,13 +6,15 @@ La AS1 es una batería doméstica con su propio inversor, pensada para añadirla
 
 - Lee la batería en tu red local, sin la nube de SAJ.
 - Sus entidades encajan en el **panel de Energía** sin ayudantes, plantillas ni cambios de signo.
-- **Cambia el modo y las franjas horarias** de carga y descarga, desde una tarjeta para tus paneles o con automatizaciones.
+- **Cambia el modo y las franjas horarias** de carga y descarga, desde una tarjeta para tus paneles o con automatizaciones. Solo si tú se lo permites: de serie, no cambia nada.
 
 > [!IMPORTANT]
-> **Versión de prueba.** Funciona en un Home Assistant de verdad desde diciembre de 2026, pero con una sola batería de un módulo. Con varias baterías o varios módulos solo se ha probado con un equipo simulado. Las franjas ya se han cambiado en una batería de verdad. **Cambiar el modo desde Home Assistant, todavía no:** la primera vez, comprueba el resultado en la aplicación de SAJ.
+> **Lo que todavía no se ha hecho nunca en una batería de verdad: cambiar el modo desde Home Assistant y guardar desde la tarjeta.** Solo se ha probado con un equipo simulado. La primera vez, comprueba el resultado en la aplicación de SAJ.
+>
+> Las lecturas funcionan en un Home Assistant de verdad desde diciembre de 2026, y las franjas ya se han cambiado con las acciones en una batería de verdad. Todo ello con una sola batería de un módulo: con varias baterías o varios módulos, solo se ha probado con equipos simulados.
 
 > [!WARNING]
-> **No la uses a la vez que [`saj_as1_modbus`](https://github.com/mactron254/home-assistant-saj-as1-modbus) con el mismo AIO3.** Cada una abre su propia conexión, y el AIO3 no lleva bien dos a la vez. Deshabilita antes la entrada de la integración anterior: su historial se conserva. Si las dos están activas, Home Assistant te avisará en *Reparaciones*.
+> **No la uses a la vez que [`saj_as1_modbus`](https://github.com/mactron254/home-assistant-saj-as1-modbus) con el mismo AIO3.** Cada una abre su propia conexión, y el AIO3 no lleva bien dos a la vez. Deshabilita antes la entrada de la integración anterior: su historial se conserva. Si las dos están activas, Home Assistant te avisará en *Reparaciones*. Tienes los pasos en [Si vienes de `saj_as1_modbus`](#si-vienes-de-saj_as1_modbus).
 
 ## Para qué sirve
 
@@ -94,6 +96,8 @@ Antes de guardar, la integración comprueba que el equipo es una SAJ AS1 y la le
 
 No hay más opciones. Para cambiar cualquiera de los tres datos, abre el menú de la entrada y elige **Reconfigurar**.
 
+Al terminar, la integración solo lee la batería. Para poder cambiarla, enciende [**Permitir cambios**](#permitir-los-cambios).
+
 ### Si el AIO3 cambia de dirección
 
 La integración reconoce la batería por su número de serie, pero **no la busca en la red**. Si cambia la IP, las entidades pasan a «No disponible» hasta que indiques la nueva. Hay dos formas:
@@ -117,6 +121,40 @@ Añade la integración una vez por batería, cada una con la IP de su AIO3. El n
 - **Cambia el nombre de los dispositivos**, por ejemplo «Batería garaje» y «Batería sótano». Los dos se llaman **SAJ AS1** al principio, y los identificadores de la segunda acaban en `_2`. Si quieres que los identificadores lleven el nombre nuevo, usa **Volver a crear los IDs de entidad** en la página del dispositivo. Hazlo antes de configurar el panel de Energía o crear automatizaciones.
 
 Si una batería falla o la quitas, las demás siguen funcionando. Para el panel de Energía, mira [Con varias baterías](#con-varias-baterías).
+
+### Si te cambian la batería
+
+La integración reconoce la batería por el número de serie del equipo. Por eso, **una batería de sustitución es para ella una batería nueva**, aunque esté en el mismo sitio y con la misma IP.
+
+**Si solo cambian un módulo** y el equipo sigue siendo el mismo, no hay que hacer nada. Todo continúa igual.
+
+**Si cambian el equipo entero**, sigue estos pasos en orden:
+
+1. **Apunta lo que hayas personalizado:** nombres, áreas e identificadores de las entidades. Se pierden al eliminar la entrada.
+2. **Elimina la entrada de la batería vieja** en **Configuración > Dispositivos y servicios > SAJ AS1**. El historial del panel de Energía no se borra.
+3. **Si la batería nueva no está a estrenar**, mira en la aplicación de SAJ cuánta energía lleva contada. Lee antes [qué pasa con el panel de Energía](#el-panel-de-energía-con-la-batería-nueva).
+4. **Añade la batería nueva** como la primera vez, con la dirección de su AIO3. Sus entidades reciben los mismos identificadores que tenían las otras al principio, así que el panel de Energía, los paneles y las automatizaciones que los usen siguen funcionando.
+5. **Repite lo que hayas personalizado** y enciende **Permitir cambios**, que vuelve a estar apagado.
+6. **Elige otra vez la batería** en la tarjeta y en las acciones que lleven `device_id`. El dispositivo es otro.
+
+| Qué | Cómo queda |
+| --- | --- |
+| Historial y panel de Energía | Continúan: lo de la batería nueva se suma a lo anterior |
+| Energías totales | Las que haya contado la batería nueva. Lo que la integración [sumaba](#la-energía-que-el-equipo-olvida) a la vieja se olvida |
+| Capacidad real | Se aprende de nuevo |
+| Modo y franjas | Los que tenga puestos la batería nueva |
+
+> [!WARNING]
+> **Elimina la vieja antes de añadir la nueva.** Si las dos están a la vez, aunque la vieja esté deshabilitada, los identificadores de la nueva acaban en `_2` y se quedan así aunque luego borres la otra. El historial tampoco continúa.
+
+Si no haces nada, la entrada vieja sigue leyendo lo que haya en esa dirección hasta que se recargue o se reinicie Home Assistant, y mezcla los datos de las dos baterías. No puede cambiar nada: antes de cada cambio comprueba el número de serie. Al recargarse, deja de funcionar y avisa de que «En esta dirección responde otro equipo».
+
+#### El panel de Energía con la batería nueva
+
+- **Lo que la batería nueva ya haya contado aparece de golpe**, en la hora en que la añades. Si está a estrenar, no se nota. Si trae cientos de kWh, verás una barra enorme.
+- **Si pasan más de 10 días entre la vieja y la nueva**, esa hora sale con un valor negativo enorme. Home Assistant guarda 10 días de los datos que necesita para continuar un contador. Si has cambiado `purge_keep_days`, son los días que hayas puesto.
+
+Las dos cosas se corrigen en **Configuración > Herramientas > Estadísticas**. Busca la entidad, abre **Ajustar una estadística**, elige esa hora y escribe el valor correcto.
 
 ## Panel de Energía
 
@@ -205,18 +243,33 @@ Una **franja** es un rato en el que la batería carga o descarga. Tiene inicio, 
 
 **En el modo Por horario y fuera de las franjas, la batería se queda parada:** no carga ni con el sol que sobra, que se va a la red. Se ha visto en una batería, durante unos minutos. Si tienes paneles, vuelve a **Autoconsumo** cuando acabe la franja, como en [este ejemplo](#cargar-de-madrugada).
 
+### Permitir los cambios
+
+De serie, Home Assistant solo lee la batería. Para que pueda cambiarla, enciende **Permitir cambios** en la página del dispositivo.
+
+- **Vale para todo:** la tarjeta, la entidad **Modo de la batería** y las acciones de las automatizaciones.
+- **Mientras está apagado, cada intento da un error** que lo explica, y la batería no recibe nada. Ver las franjas sí funciona.
+- **Se recuerda** al reiniciar Home Assistant.
+- **Al actualizar desde la versión 0.2 también empieza apagado.** Las automatizaciones que cambien la batería fallarán hasta que lo enciendas.
+
+No es un candado para las personas: quien puede manejar tus dispositivos en Home Assistant también puede encenderlo. Sirve para que nada cambie la batería sin que tú lo hayas decidido.
+
 ### La tarjeta
 
 Viene con la integración, sin nada más que instalar. En tu panel, elige **Añadir tarjeta** y busca **SAJ AS1**. Si acabas de instalar o de actualizar la integración, recarga antes la página.
 
 - Arriba se elige el **modo**.
+- El **dibujo de la semana** muestra a qué horas carga y descarga cada día. Cambia mientras editas, antes de guardar.
 - Debajo están las **franjas en uso**. Pulsa una para cambiarla o quitarla, y **Añadir** para poner otra. Cada una conserva su número aunque quites las demás.
-- **Guardar** lo envía todo a la batería de una vez. Hasta entonces no cambia nada, y **Descartar** deja la tarjeta como estaba.
+- Al cambiar algo aparecen dos botones. **Guardar** lo envía todo a la batería de una vez. Hasta entonces no cambia nada, y **Descartar** deja la tarjeta como estaba.
+
+Toma los colores, las letras y las esquinas del tema que uses, claro u oscuro. Funciona en todos los tipos de vista: secciones, mampostería, barra lateral y panel. Se adapta al sitio que tenga, desde media sección en un móvil hasta la pantalla entera de un ordenador.
 
 | Opción | Para qué sirve | Si no la pones |
 | --- | --- | --- |
 | Batería (`device_id`) | Elegir la batería. Solo hace falta si tienes más de una | Usa la única que hay |
 | Título (`title`) | El texto de arriba | El nombre del dispositivo, si has elegido batería, o «Batería» |
+| Ocultar el título (`hide_title`) | Quitarlo, por ejemplo si la sección ya tiene un encabezado | Se muestra |
 
 En YAML es `type: custom:saj-as1-card`. También puedes cambiar solo el modo con la entidad **Modo de la batería**, por ejemplo con una tarjeta de tipo Mosaico.
 
@@ -226,6 +279,7 @@ En YAML es `type: custom:saj-as1-card`. También puedes cambiar solo el modo con
 - **El fin tiene que ser posterior al inicio, el mismo día.** Lo más tarde es 23:59. Para pasar de medianoche hacen falta dos franjas, una hasta las 23:59 y otra desde las 00:00.
 - **La potencia va de 0 a 3000 W, de 30 en 30.** La batería la guarda como un porcentaje. Si pones 1000 W, se queda en 990 W.
 - **Quitar una franja la desactiva.** La batería recuerda sus horas, pero no la usa.
+- **Los números no se recolocan.** Si quitas la 1 y dejas la 2, sigue siendo la 2, para que tus automatizaciones cambien siempre la misma. No se ha comprobado cómo muestra la aplicación de SAJ un hueco entre los números.
 
 Según la aplicación de SAJ, en una franja de descarga se vierte a la red lo que la casa no gaste. Tenlo en cuenta al elegir la potencia.
 
@@ -249,7 +303,7 @@ Esto es lo que hizo la aplicación (Elekeeper) en las pruebas con una batería d
 
 ### Acciones para automatizaciones
 
-Las tres tienen el campo `device_id`, para elegir la batería. Solo hace falta si tienes más de una. Más abajo hay [ejemplos](#cargar-de-madrugada).
+Las dos que cambian la batería necesitan que [**Permitir cambios**](#permitir-los-cambios) esté encendido. Las tres tienen el campo `device_id`, para elegir la batería. Solo hace falta si tienes más de una. Más abajo hay [ejemplos](#cargar-de-madrugada).
 
 **`saj_as1.set_slot`** cambia una franja. Lo que no pongas se queda como está.
 
@@ -276,7 +330,7 @@ Hace falta permiso para controlar la batería, que los usuarios normales de Home
 
 ## Entidades
 
-Todas están en el dispositivo **SAJ AS1**. Los identificadores dependen del idioma de Home Assistant. En español empiezan por `sensor.saj_as1_`, por ejemplo `sensor.saj_as1_potencia_solar`. Los de **Error** y **Advertencia** empiezan por `binary_sensor.saj_as1_`, y el de **Modo de la batería** es `select.saj_as1_modo_de_la_bateria`.
+Todas están en el dispositivo **SAJ AS1**. Los identificadores dependen del idioma de Home Assistant. En español empiezan por `sensor.saj_as1_`, por ejemplo `sensor.saj_as1_potencia_solar`. Los de **Error** y **Advertencia** empiezan por `binary_sensor.saj_as1_`. El de **Modo de la batería** es `select.saj_as1_modo_de_la_bateria`, y el de **Permitir cambios**, `switch.saj_as1_permitir_cambios`.
 
 ### Activadas de serie
 
@@ -300,6 +354,8 @@ Todas están en el dispositivo **SAJ AS1**. Los identificadores dependen del idi
 | Energía importada de la red, exportada a la red, cargada en la batería, descargada de la batería, consumida y solar **hoy** | kWh | Lo mismo que las seis totales, pero solo de hoy. [Más abajo](#la-energía-de-hoy) se explica |
 | Tiempo restante de carga | h | Lo que le falta para llenarse. [Más abajo](#el-tiempo-restante) se explica |
 | Tiempo restante de descarga | h | Lo que le falta para llegar a su carga mínima |
+| Capacidad real de la batería | kWh | La energía que da de verdad, del 100 % al 0 %. Se aprende con el uso: [más abajo](#la-capacidad-real) se explica |
+| Permitir cambios | – | Deja que Home Assistant cambie el modo y las franjas. Apagado de serie. [Más arriba](#permitir-los-cambios) se explica |
 | Error | – | Se activa si el equipo da un error. [Más abajo](#errores-y-advertencias) se explica |
 | Advertencia | – | Se activa si el equipo da una advertencia |
 
@@ -351,10 +407,21 @@ Está en los diagnósticos, como `reported_load_power`.
 
 - **Depende de lo que esté pasando ahora.** Usa la potencia media de la batería en los últimos 10 minutos, así que sigue el consumo de la casa sin dar saltos.
 - **Solo hay uno de los dos cada vez.** Mientras la batería se carga, el de descarga es «Desconocido», y al revés. Si está parada, lo son los dos.
-- **Tiene en cuenta** cuántos módulos hay y el estado de salud que da el equipo.
+- **Usa la capacidad real de la batería** cuando ya la ha aprendido. Hasta entonces, la que dice el equipo: 5,12 kWh por módulo, menos el desgaste que él calcula.
 
 > [!NOTE]
-> **Es una estimación, y con una batería gastada es optimista.** El equipo puede decir que la batería conserva más capacidad de la que tiene. Si la tuya pierde carga más deprisa de lo normal, se agotará antes de lo que dice aquí. Cerca del 100 % también tarda más, porque la carga se frena.
+> **Es una estimación, y con una batería gastada es optimista.** Una batería así puede bajar despacio hasta la mitad y hundirse después de golpe, y este cálculo supone que siempre baja igual. Cerca del 100 % también tarda más, porque la carga se frena.
+
+### La capacidad real
+
+El equipo puede decir que la batería conserva más capacidad de la que tiene. Por eso la integración la mide: compara cuánto baja la carga con la energía que ha salido, y cuánto sube con la que ha entrado.
+
+- **Al principio es «Desconocido».** Hace falta una descarga seguida de al menos el 50 %, por ejemplo del 90 % al 40 %. Con descargas más cortas no aprende.
+- **Es la mediana de las 5 últimas**, así que una medida rara no la cambia.
+- **Lo que muestra es lo que la batería da.** Para cargarse necesita más, y eso se mide aparte. Solo se usa para el **Tiempo restante de carga**.
+- **Se conserva** al reiniciar Home Assistant. Se pierde si borras la entrada.
+
+Es una medida aproximada: supone que el porcentaje de carga del equipo es correcto. Sirve para ver cómo cambia con los meses, no para reclamar una garantía por sí sola.
 
 ### Errores y advertencias
 
@@ -501,6 +568,8 @@ actions:
 
 ### Cargar de madrugada
 
+Este ejemplo y los tres siguientes cambian la batería, así que necesitan que [**Permitir cambios**](#permitir-los-cambios) esté encendido.
+
 Con una franja de carga ya puesta, esto activa el modo **Por horario** a medianoche y vuelve a **Autoconsumo** a las 8:00:
 
 ```yaml
@@ -590,7 +659,7 @@ Para volver a usarla con las mismas horas, basta con `enabled: true`.
 
 ## Limitaciones conocidas
 
-- **Cambiar el modo desde Home Assistant solo se ha probado con un equipo simulado.** Guardar desde la tarjeta también. Las franjas se han cambiado en una batería de verdad con las acciones `set_slot` y `set_slots`. Comprueba tus primeros cambios en la aplicación de SAJ.
+- **Cambiar el modo desde Home Assistant no se ha hecho nunca en una batería de verdad.** Guardar desde la tarjeta, tampoco. Los dos funcionan con un equipo simulado. Las franjas se han cambiado en una batería de verdad con las acciones `set_slot` y `set_slots`. Comprueba tus primeros cambios en la aplicación de SAJ.
 - **Solo cambia el modo y las franjas.** La carga mínima, la reserva y los demás ajustes se cambian en la aplicación de SAJ.
 - **El mantenimiento manual no se puede elegir.** Si la batería está en él, la entidad lo muestra, y puedes sacarla de ahí eligiendo otro modo.
 - **La potencia de las franjas es la de una AS1 de 3 kW.** La batería guarda un porcentaje, así que en un modelo de otra potencia los vatios no serían los de verdad.
@@ -598,11 +667,79 @@ Para volver a usarla con las mismas horas, basta con `enabled: true`.
 - **El AIO3 no lleva bien dos conexiones a la vez.** Si otro programa lo lee por Modbus, los dos pueden perder datos.
 - **No reacciona al instante.** Un cambio de potencia tarda hasta 30 segundos en verse, así que no sirve para regular un aparato segundo a segundo.
 - **No protege de todas las lecturas falsas.** Solo de los contadores que bajan, y no siempre, como se explica [más arriba](#cuándo-aparecen-como-no-disponible).
-- **El tiempo restante es una estimación.** Cambia con el consumo, y es optimista si la batería está gastada. Tampoco conoce la reserva del modo **Reserva**, que es otra distinta de la carga mínima. Mira [El tiempo restante](#el-tiempo-restante).
+- **El tiempo restante y la capacidad real son estimaciones.** El tiempo cambia con el consumo, y es optimista si la batería está gastada. Tampoco conoce la reserva del modo **Reserva**, que es otra distinta de la carga mínima. Mira [El tiempo restante](#el-tiempo-restante).
 - **Los errores y las advertencias no se han probado con un fallo real.** Mira [Errores y advertencias](#errores-y-advertencias).
 - **Los nombres del modo de trabajo vienen de otros inversores de SAJ.** En una AS1 solo se han visto «En espera» y «En funcionamiento», y los dos encajan. Si el equipo da un valor que no está en la lista, el estado es «Desconocido».
 
 ## Si vienes de `saj_as1_modbus`
+
+Las dos integraciones pueden estar instaladas, pero **nunca activas a la vez con la misma batería**. Los nombres de esta guía son los de la versión 2.0.1 de la anterior. En las más antiguas pueden cambiar un poco.
+
+### El cambio, paso a paso
+
+1. **Apunta dónde usas las entidades antiguas:** paneles, automatizaciones, scripts y panel de Energía.
+2. **Deshabilita la anterior.** En **Configuración > Dispositivos y servicios**, abre el menú de su entrada y elige **Deshabilitar**. No la elimines todavía. Su historial se conserva.
+3. **[Instala esta](#instalación) y [añade la batería](#configuración)** con la misma dirección.
+4. **Cambia las entidades** en tus paneles, automatizaciones y scripts, con las tablas de abajo. Las nuevas tienen otros identificadores, así que nada se cambia solo.
+5. **Enciende [Permitir cambios](#permitir-los-cambios)** si alguna automatización cambia el modo o las franjas.
+6. **Añade las entidades nuevas al [panel de Energía](#panel-de-energía).** Puedes dejar también las antiguas: como ya no cuentan nada, solo sirven para seguir viendo los días anteriores.
+7. **Cuando todo funcione**, elimina la entrada anterior o déjala deshabilitada.
+
+### Qué entidad sustituye a cada una
+
+Búscalas por el nombre, porque los identificadores antiguos dependen de cuándo la instalaste.
+
+| En `saj_as1_modbus` | Aquí |
+| --- | --- |
+| Potencia solar total | Potencia solar |
+| Potencia casa | Potencia de consumo. La antigua no medía la casa entera |
+| Potencia importada de red, exportada a red | Potencia importada de la red, exportada a la red |
+| Potencia de red neta | Potencia de la red. Mismo signo |
+| Potencia carga batería, descarga batería | Potencia de carga de la batería, de descarga de la batería |
+| Potencia de batería neta | Potencia de la batería. Mismo signo |
+| Estado de carga batería | Estado de carga de la batería |
+| Energía solar total | Energía solar total |
+| Energía carga batería total, descarga batería total | Energía total cargada en la batería, descargada de la batería |
+| Energía casa total | Energía total consumida |
+| Energía importada de red total | Energía total importada de la red. [No es el mismo dato](#las-energías-de-la-red-no-son-las-mismas) |
+| Energía exportada a red total | Energía total exportada a la red. [No es el mismo dato](#las-energías-de-la-red-no-son-las-mismas) |
+| Capacidad real batería | Capacidad real de la batería. Antes era un cálculo con la salud que dice el equipo, y ahora [se mide](#la-capacidad-real) |
+| Tiempo hasta carga completa, descarga completa | Tiempo restante de carga, de descarga. El de descarga acaba ahora en la carga mínima, no en el 0 % |
+| Número de baterías | Módulos de batería \* |
+| Salud, voltaje, corriente, temperatura y ciclos de la batería | Estado de salud, tensión, corriente, temperatura y ciclos de la batería \* |
+| Voltaje, corriente y frecuencia de red L1 | Tensión, corriente y frecuencia de la red \* |
+| Temperatura disipador | Temperatura del disipador \* |
+| Modo de funcionamiento | Modo de trabajo \*. Los estados tienen otros nombres |
+| Contador de errores | No hay. Usa **Error** y **Advertencia** |
+| Estado de conexión | No hay. Sin conexión, las entidades pasan a «No disponible» |
+
+\* Desactivada de serie. Puedes activarla en la página del dispositivo.
+
+### El modo y la potencia de las franjas
+
+| En `saj_as1_modbus` | Aquí |
+| --- | --- |
+| Lista **Modo de usuario** | Lista **Modo de la batería** |
+| Opciones `self_use`, `time_of_use` y `backup` | Las mismas |
+| Opción `manual` | No se puede elegir. Si la batería está en él, se muestra |
+| Opciones con nombre (`Autoconsumo`, `Horario de Uso`, `Reserva`), de antes de la versión 2.0.0 | `self_use`, `time_of_use` y `backup` |
+| Número **Potencia de carga primera franja**, en % | Acción `saj_as1.set_slot` con `type: charge`, `slot: 1` y `power` |
+| Número **Potencia de descarga primera franja**, en % | Lo mismo con `type: discharge` |
+| Acción `saj_as1_modbus.set_profile` | `saj_as1.set_slot` para las potencias y `select.select_option` para el modo |
+
+**La potencia va ahora en vatios:** multiplica el porcentaje por 30. Por ejemplo, el 50 % son 1500 W:
+
+```yaml
+- action: saj_as1.set_slot
+  data:
+    type: charge
+    slot: 1
+    power: 1500
+```
+
+La anterior ponía la franja para todos los días cada vez que cambiaba la potencia. Esta respeta los días que tenga.
+
+### Las energías de la red no son las mismas
 
 > [!WARNING]
 > **La integración anterior usa los mismos nombres internos para otros registros.** No unas sus estadísticas con las de esta.
@@ -612,9 +749,17 @@ Para volver a usarla con las mismas horas, basta con `enabled: true`.
 | `total_grid_import_energy` | `0x40FD`, importación | `0x410D`, que se queda por debajo de la importación |
 | `total_grid_export_energy` | `0x40F5`, exportación | `0x40FD`, que en realidad es importación |
 
-El signo de la potencia de la batería también cambia: aquí es positivo al descargar.
+Si en el panel de Energía tenías la **exportada** antigua como energía vertida, esos días muestran como vertido lo que compraste. Quítala de ahí si no quieres verlos así.
 
-Las entidades nuevas tienen otros identificadores, así que no se mezclan con las antiguas. Después de instalar esta integración, cambia las entidades del panel de Energía por las de las tablas de arriba.
+### Si vuelves a activar la anterior
+
+Deshabilita antes esta, para que no lean la batería las dos. Además, si sus entidades siguen en el panel de Energía:
+
+- **Lo que no contó mientras estaba deshabilitada aparece de golpe**, en la hora en que la activas.
+- **Si ha estado más de 10 días deshabilitada**, esa hora sale con un valor negativo enorme.
+- **Esa energía queda contada dos veces**, porque los mismos días ya están en las entidades de esta.
+
+Para evitarlo, quita del panel las entidades antiguas antes de activarla. Si ya ha pasado, se corrige [igual que con una batería nueva](#el-panel-de-energía-con-la-batería-nueva).
 
 ## Problemas frecuentes
 
@@ -624,7 +769,8 @@ Las entidades nuevas tienen otros identificadores, así que no se mezclan con la
 | «El equipo responde, pero no dice qué batería es» | El AIO3 ha rechazado esa lectura, o no es el de una AS1 | Repite el intento. Si sigue igual, revisa la IP y el ID de unidad |
 | «El equipo responde, pero rechaza todos los registros» | Lo mismo que en el caso anterior | Lo mismo que en el caso anterior |
 | «El equipo de esa dirección no es un SAJ AS1» | La IP es de otro equipo, o el ID de unidad no es el correcto | Busca la IP del AIO3 en el router |
-| «En esta dirección responde otro equipo» | El router ha dado la IP del AIO3 a otro aparato | Mira la IP nueva en el router y usa **Reconfigurar**. Después, resérvasela |
+| «En esta dirección responde otro equipo» | El router ha dado la IP del AIO3 a otro aparato, o te han cambiado la batería | Mira la IP nueva en el router y usa **Reconfigurar**. Después, resérvasela. Si la batería es otra, sigue [estos pasos](#si-te-cambian-la-batería) |
+| «Los cambios en la batería están desactivados» | **Permitir cambios** está apagado, como de serie | [Enciéndelo](#permitir-los-cambios) en la página del dispositivo |
 | «Dos integraciones están leyendo la misma batería», en *Reparaciones* | `saj_as1_modbus` sigue activa | Deshabilita su entrada. El aviso se cierra solo |
 | La tarjeta no aparece, o sale «Custom element doesn't exist» | El navegador tiene la página abierta desde antes de instalar la integración | Recarga la página. En la aplicación del móvil, ciérrala y ábrela otra vez |
 | «Esta batería no deja leer sus franjas» | El AIO3 rechaza esa lectura | El modo se puede cambiar igual. Recarga la entrada para volver a probar, y si sigue igual, [cuéntalo](#informar-de-un-fallo) |

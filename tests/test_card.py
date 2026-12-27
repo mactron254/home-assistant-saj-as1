@@ -189,3 +189,31 @@ def test_numbers_of_the_card(tmp_path: Path) -> None:
         ]));
     """
     assert run_card(script, tmp_path) == [[0, 0, 30, 990, 3000], [1, 2, 1, None]]
+
+
+@needs_node
+def test_the_drawing_of_the_week(tmp_path: Path) -> None:
+    """Each day has its slots, and one without its hours right is left out."""
+    script = """
+        const slot = (slot, start, end, days) =>
+          ({ slot, start, end, days, power: 300 });
+        console.log(JSON.stringify([
+          card.weekBars({ charge: null, discharge: null }),
+          card.weekBars({
+            charge: [
+              slot(1, "00:00", "06:00", ["mon", "sun"]),
+              slot(2, "23:00", "02:00", ["mon"]),
+              slot(3, null, null, ["mon"]),
+              slot(4, "10:00", "11:00", []),
+            ],
+            discharge: [slot(1, "18:00", "19:12", ["sun"])],
+          }),
+        ]));
+    """
+    nothing: list[Any] = [[] for _ in range(7)]
+    night = {"kind": "charge", "slot": 1, "start": 0, "length": 25}
+    evening = {"kind": "discharge", "slot": 1, "start": 75, "length": 5}
+    assert run_card(script, tmp_path) == [
+        nothing,
+        [[night], *nothing[1:6], [night, evening]],
+    ]

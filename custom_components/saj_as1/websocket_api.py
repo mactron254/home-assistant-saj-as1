@@ -71,6 +71,7 @@ def _card_data(coordinator: SajAs1Coordinator) -> dict[str, Any]:
         return {"available": False}
     return {
         "available": True,
+        "allowed": coordinator.changes_allowed,
         _MODE: mode_name(config.user_mode),
         **{
             kind.value: slots_in_use(config.slots, kind) if config.slots else None

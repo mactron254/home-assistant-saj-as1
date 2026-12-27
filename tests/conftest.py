@@ -12,7 +12,7 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.saj_as1.api import ReadPolicy, WritePolicy
-from custom_components.saj_as1.const import CONF_UNIT_ID, DOMAIN
+from custom_components.saj_as1.const import CONF_ALLOW_CHANGES, CONF_UNIT_ID, DOMAIN
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
 
@@ -77,13 +77,14 @@ def time(
 
 @pytest.fixture
 def config_entry() -> MockConfigEntry:
-    """Return the config entry of the fake AIO3."""
+    """Return the config entry of the fake AIO3, with changes allowed."""
     return MockConfigEntry(
         domain=DOMAIN,
         entry_id="saj_as1_entry",
         title="SAJ AS1",
         unique_id=SERIAL,
         data={CONF_HOST: HOST, CONF_PORT: PORT, CONF_UNIT_ID: UNIT_ID},
+        options={CONF_ALLOW_CHANGES: True},
     )
 
 

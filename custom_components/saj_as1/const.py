@@ -14,6 +14,8 @@ LEGACY_DOMAIN: Final = "saj_as1_modbus"
 LOGGER: Final = logging.getLogger(__package__)
 
 CONF_UNIT_ID: Final = "unit_id"
+CONF_ALLOW_CHANGES: Final = "allow_changes"
+"""Option of the entry, off unless the user turns the switch of this name on."""
 DEFAULT_PORT: Final = 502
 DEFAULT_UNIT_ID: Final = 1
 

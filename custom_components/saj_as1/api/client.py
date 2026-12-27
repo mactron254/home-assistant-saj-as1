@@ -9,6 +9,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from .backoff import Backoff, BackoffPolicy
+from .capacity import CapacityLearner
 from .counters import CounterGuard
 from .day import DayCounter
 from .exceptions import (
@@ -39,6 +40,7 @@ if TYPE_CHECKING:
     from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
     from datetime import date
 
+    from .capacity import CapacityMemory, LearnedCapacity
     from .counters import CounterMemory
     from .day import DayMemory
     from .models import ConfigData, DayEnergy, DeviceIdentity, Registers, Settings
@@ -85,6 +87,7 @@ class SajAs1Client:
         backoff_policy: BackoffPolicy | None = None,
         counter_memory: CounterMemory | None = None,
         day_memory: DayMemory | None = None,
+        capacity_memory: CapacityMemory | None = None,
         clock: Callable[[], float] = time.monotonic,
         local_time: Callable[[], datetime] = _local_time,
         sleep: Callable[[float], Awaitable[object]] = asyncio.sleep,
@@ -100,6 +103,7 @@ class SajAs1Client:
             counter_memory: What an earlier client for the same device left in its
                 property of this name.
             day_memory: The same, for the energy of the day.
+            capacity_memory: The same, for the capacity of the battery.
             clock: Monotonic clock, in seconds. Replaceable for tests.
             local_time: Time of day with its time zone, which says when a day starts.
             sleep: Coroutine function used for every pause. Replaceable for tests.
@@ -117,6 +121,7 @@ class SajAs1Client:
         self._backoff = Backoff(backoff_policy or BackoffPolicy())
         self._counters = CounterGuard(counter_memory)
         self._day = DayCounter(day_memory)
+        self._capacity = CapacityLearner(capacity_memory)
         self._battery_power = RecentPower()
         self._clock = clock
         self._local_time = local_time
@@ -153,6 +158,20 @@ class SajAs1Client:
         A new object at the same time as ``counter_memory``.
         """
         return self._day.memory
+
+    @property
+    def capacity_memory(self) -> CapacityMemory | None:
+        """What a later client needs to go on learning the capacity.
+
+        A new object at the same time as ``counter_memory``. None if the charge level
+        has never been read.
+        """
+        return self._capacity.memory
+
+    @property
+    def learned_capacity(self) -> LearnedCapacity:
+        """What the battery takes and gives, as far as it is known."""
+        return self._capacity.learned
 
     def energy_on(self, day: date) -> DayEnergy | None:
         """Return the energy of this day so far, or None before any reading.
@@ -354,6 +373,9 @@ class SajAs1Client:
                 if low is None:
                     return False
                 device_day = decode_device_day(registers)
-                self._day.take(self._local_time(), low, device_day)
+                now = self._local_time()
+                self._day.take(now, low, device_day)
+                if self._data.high:
+                    self._capacity.take(now, self._data.high.battery_soc, low)
                 self._data = replace(self._data, low=low, device_day=device_day)
         return True

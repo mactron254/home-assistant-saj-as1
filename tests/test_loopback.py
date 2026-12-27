@@ -19,7 +19,7 @@ import pytest
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.saj_as1.api.registers import BLOCKS, IDENTITY_BLOCK, Bucket
-from custom_components.saj_as1.const import CONF_UNIT_ID, DOMAIN
+from custom_components.saj_as1.const import CONF_ALLOW_CHANGES, CONF_UNIT_ID, DOMAIN
 from custom_components.saj_as1.transport import modbus_params
 from homeassistant.components.logger.helpers import get_integration_loggers
 from homeassistant.components.modbus import async_get_unit
@@ -114,6 +114,7 @@ def config_entry(server: tuple[LoopbackAio3, int]) -> MockConfigEntry:
         title="SAJ AS1",
         unique_id=SERIAL,
         data={CONF_HOST: "127.0.0.1", CONF_PORT: server[1], CONF_UNIT_ID: 1},
+        options={CONF_ALLOW_CHANGES: True},
     )
 
 

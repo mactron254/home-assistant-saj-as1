@@ -32,7 +32,12 @@ from .transport import (
 )
 from .websocket_api import async_setup_websocket_api
 
-PLATFORMS = [Platform.BINARY_SENSOR, Platform.SELECT, Platform.SENSOR]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.SELECT,
+    Platform.SENSOR,
+    Platform.SWITCH,
+]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
@@ -87,6 +92,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SajAs1ConfigEntry) -> No
         store,
         await store.async_load_counters(),
         await store.async_load_day(),
+        await store.async_load_capacity(),
     )
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
