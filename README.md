@@ -276,7 +276,7 @@ Todas están en el dispositivo **SAJ AS1**. Los identificadores dependen del idi
 | Potencia de la red | W | Lo que pasa por tu conexión a la red. Positiva al importar, negativa al exportar |
 | Potencia solar | W | Lo que producen los paneles |
 | Potencia de la batería | W | Positiva al descargar, negativa al cargar |
-| Potencia de consumo | W | Lo que gasta la casa |
+| Potencia de consumo | W | Lo que gasta la casa. Es un cálculo: [más abajo](#la-potencia-de-consumo) se explica |
 | Potencia de carga y de descarga de la batería | W | Lo mismo que **Potencia de la batería**, en dos entidades que nunca son negativas |
 | Potencia importada de la red y exportada a la red | W | Lo mismo que **Potencia de la red**, en dos entidades que nunca son negativas |
 | Modo de la batería | – | Autoconsumo, Por horario o Reserva. Se puede cambiar. [Más arriba](#cambiar-el-modo-y-las-franjas) se explica |
@@ -324,6 +324,17 @@ Son seis entidades que **vuelven a 0 a medianoche**, según la hora de tu Home A
 - **Los últimos 5 o 10 minutos antes de medianoche pueden contar para el día siguiente**, porque los contadores se leen cada 5 minutos.
 - **Si Home Assistant estaba apagado a medianoche**, ese día empieza con lo que el equipo dice que lleva contado.
 - **Puede variar unas centésimas respecto a la aplicación de SAJ**, por esos minutos de medianoche.
+
+### La potencia de consumo
+
+Es la potencia solar, más la de la red, más lo que la batería entrega, menos lo que toma. Todo sale de la misma lectura.
+
+El equipo también da una potencia de la casa, pero no es fiable, y la integración no la usa:
+
+- Con la batería en reposo, dice 0 W hasta que la casa pasa de unos 150 W.
+- Mientras la batería carga o descarga, cuenta como consumo lo que se exporta a la red y lo que gasta el propio inversor.
+
+Está en los diagnósticos, como `reported_load_power`.
 
 ### El tiempo restante
 

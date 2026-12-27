@@ -55,12 +55,15 @@
       'high': dict({
         'battery_power': -1500,
         'battery_soc': 64.0,
+        'battery_to_grid_power': 14,
         'battery_to_load_power': 13,
         'grid_power': -700,
+        'grid_to_battery_power': 27,
         'grid_to_load_power': 11,
-        'load_power': 800,
         'pv_power': 3000,
+        'pv_to_battery_power': 1500,
         'pv_to_grid_power': 700,
+        'reported_load_power': 790,
       }),
       'low': dict({
         'total_battery_charge_energy': 2002.0,

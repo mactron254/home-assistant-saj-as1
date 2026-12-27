@@ -103,12 +103,15 @@ If it fails after starting to write, it stops there and does not try to undo it.
 | `battery_soc` | `0x406F` | u16 | 0.01 % | `bat1_soc` |
 | `grid_to_load_power` | `0x409A` | i16 | W | `grid_import_power` ⚠ |
 | `pv_to_grid_power` | `0x409B` | i16 | W | `grid_export_power` ⚠ |
+| `battery_to_grid_power` | `0x409C` | i16 | W | not used |
 | `battery_to_load_power` | `0x409D` | i16 | W | `battery_discharging_power` ⚠ |
-| `load_power` | `0x40A0` | i16 | W | `total_load_power` |
+| `pv_to_battery_power` | `0x409E` | i16 | W | not used |
+| `grid_to_battery_power` | `0x409F` | i16 | W | not used |
+| `reported_load_power` | `0x40A0` | i16 | W | `total_load_power` ⚠ |
 | `grid_power` | `0x40A1` | i16 | W, positive while importing | not used ⚠ |
 | `pv_power` | `0x40A5` | i16 | W | `total_pv_power` |
 
-The flows, `load_power` and `pv_power` only go one way. Small negative readings are noise around zero and are returned as 0.
+The flows, `reported_load_power` and `pv_power` only go one way. Small negative readings are noise around zero and are returned as 0.
 
 ### MEDIUM
 
@@ -406,6 +409,8 @@ The fields marked with ⚠ differ from `saj_as1_modbus` or have a doubtful meani
 - **`grid_power` (`0x40A1`) comes from SAJ's document only.** In 153 of 232 readings it is exactly the sum of the grid flows. In 68 the flows are 0 and the meter shows 50 W or less. In the other 11 they differ by 15 W at most.
 - **In a three-phase home, `grid_power` is the sum of the three phases.** See [Homes with three phases](#homes-with-three-phases).
 - **The flows `0x409A`, `0x409B` and `0x409D` are partial:** grid to load, PV to grid and battery to load. In one reading the battery was exporting to the grid and `0x409B` was 0. Use `grid_power` for all of the import and export, and `battery_power` for the battery.
+- **`reported_load_power` (`0x40A0`) is not the power of the house**, so no entity shows it. SAJ calls it `SysTotalLoadWatt`, and there is no other register for the whole house. With the battery idle it is 0 until the grid gives some 150 W. While the battery works it is close to `pv_power + battery_power`, so it counts what goes to the grid and what the inverter itself uses.
+- **The integration works out `load_power` instead:** `pv_power + grid_power + battery_to_load_power + battery_to_grid_power - pv_to_battery_power - grid_to_battery_power`. It agrees with the energy counter of the loads, also while the battery works. SAJ's app gets the energy used in the same way: solar, plus import, less export, plus discharged, less charged. Its power of the house is `0x40A0`, with the same 0 W at night. The flows of the battery are on the side of the house, without what the inverter uses, and `battery_power` is at the battery. The three flows to the house also agree with the counter, but the flows of the grid are 0 up to 50 W, so their sum jumps more from one reading to the next.
 - **`working_mode` has names from another model.** Only 1 and 2 have been seen. See [Working mode](#working-mode). `saj_as1_modbus` calls 1 "Self Use" and 2 "Peak Shaving", but both appeared while the user mode stayed the same.
 - **No real fault has been seen.** See [Faults](#faults).
 - **`error_count` does not count the active errors.** It had the same value, other than 0, in every reading, also with every fault word at 0. It has no entity and is only in the diagnostics.

@@ -74,6 +74,19 @@ async def test_enabled_by_default(
     assert enabled == ENABLED_BY_DEFAULT
 
 
+async def test_power_of_the_house_is_not_the_one_of_the_device(
+    hass: HomeAssistant, aio3: FakeAio3, config_entry: MockConfigEntry
+) -> None:
+    """At night with the battery idle, the device says 0 W while the grid gives 120."""
+    aio3.registers |= dict.fromkeys((0x406D, *range(0x4099, 0x40A6)), 0)
+    aio3.registers[0x40A1] = 120
+    await setup_entry(hass, config_entry)
+
+    assert state_of(hass, "load_power") == "120"
+    diagnostics = await async_get_config_entry_diagnostics(hass, config_entry)
+    assert diagnostics["last_values"]["high"]["reported_load_power"] == 0
+
+
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
 async def test_undocumented_user_mode_is_unknown(
     hass: HomeAssistant, aio3: FakeAio3, config_entry: MockConfigEntry

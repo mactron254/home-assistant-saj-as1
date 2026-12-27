@@ -111,8 +111,12 @@ class HighData:
         battery_soc: %.
         grid_to_load_power: W. Leaves out grid power that charges the battery.
         pv_to_grid_power: W. Leaves out battery power sent to the grid.
+        battery_to_grid_power: W.
         battery_to_load_power: W. Leaves out battery power sent to the grid.
-        load_power: W.
+        pv_to_battery_power: W.
+        grid_to_battery_power: W.
+        reported_load_power: W. What the device gives as the power of the house. Do not
+            show it: see ``load_power``.
         grid_power: W at the grid meter. Positive while importing, negative while
             exporting.
         pv_power: W.
@@ -123,10 +127,34 @@ class HighData:
     battery_soc: float
     grid_to_load_power: int
     pv_to_grid_power: int
+    battery_to_grid_power: int
     battery_to_load_power: int
-    load_power: int
+    pv_to_battery_power: int
+    grid_to_battery_power: int
+    reported_load_power: int
     grid_power: int
     pv_power: int
+
+    @property
+    def load_power(self) -> int:
+        """Power of the house in W, from what comes in and what goes out.
+
+        There is no other register for it than the one of ``reported_load_power``. With
+        the battery idle, that one is 0 until the house takes some 150 W. While the
+        battery works, it leaves out what goes to the grid and counts what the inverter
+        itself uses.
+
+        The flows of the battery do not have what the inverter uses, and
+        ``battery_power`` does. The flows of the grid are 0 up to 50 W, so
+        ``grid_power`` is used for it.
+        """
+        battery = (
+            self.battery_to_load_power
+            + self.battery_to_grid_power
+            - self.pv_to_battery_power
+            - self.grid_to_battery_power
+        )
+        return max(0, self.pv_power + self.grid_power + battery)
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -353,8 +381,11 @@ def decode_high(registers: Registers) -> HighData:
         # One-way flows and totals: small negative readings are noise around zero.
         grid_to_load_power=max(0, _int16(registers, 0x409A)),
         pv_to_grid_power=max(0, _int16(registers, 0x409B)),
+        battery_to_grid_power=max(0, _int16(registers, 0x409C)),
         battery_to_load_power=max(0, _int16(registers, 0x409D)),
-        load_power=max(0, _int16(registers, 0x40A0)),
+        pv_to_battery_power=max(0, _int16(registers, 0x409E)),
+        grid_to_battery_power=max(0, _int16(registers, 0x409F)),
+        reported_load_power=max(0, _int16(registers, 0x40A0)),
         grid_power=_int16(registers, 0x40A1),  # not in saj_as1_modbus
         pv_power=max(0, _int16(registers, 0x40A5)),
     )

@@ -49,30 +49,86 @@ def test_high_bucket() -> None:
         0x406F: 7625,
         0x409A: 11,
         0x409B: 12,
-        0x409D: 13,
-        0x40A0: 14,
+        0x409C: 13,
+        0x409D: 14,
+        0x409E: 15,
+        0x409F: 16,
+        0x40A0: 17,
         0x40A1: 65036,
-        0x40A5: 15,
+        0x40A5: 18,
     }
     data = decode_high(registers(Bucket.HIGH, values))
     assert data.battery_power == -250
     assert data.battery_soc == 76.25
     assert data.grid_to_load_power == 11
     assert data.pv_to_grid_power == 12
-    assert data.battery_to_load_power == 13
-    assert data.load_power == 14
+    assert data.battery_to_grid_power == 13
+    assert data.battery_to_load_power == 14
+    assert data.pv_to_battery_power == 15
+    assert data.grid_to_battery_power == 16
+    assert data.reported_load_power == 17
     assert data.grid_power == -500
-    assert data.pv_power == 15
+    assert data.pv_power == 18
 
 
 def test_one_way_powers_are_never_negative() -> None:
-    values = dict.fromkeys((0x409A, 0x409B, 0x409D, 0x40A0, 0x40A5), MINUS_TWO)
-    data = decode_high(registers(Bucket.HIGH, values))
+    one_way = (*range(0x409A, 0x40A1), 0x40A5)
+    data = decode_high(registers(Bucket.HIGH, dict.fromkeys(one_way, MINUS_TWO)))
     assert data.grid_to_load_power == 0
     assert data.pv_to_grid_power == 0
+    assert data.battery_to_grid_power == 0
     assert data.battery_to_load_power == 0
-    assert data.load_power == 0
+    assert data.pv_to_battery_power == 0
+    assert data.grid_to_battery_power == 0
+    assert data.reported_load_power == 0
     assert data.pv_power == 0
+
+
+@pytest.mark.parametrize(
+    ("values", "house"),
+    [
+        pytest.param({0x40A1: 120}, 120, id="idle, and too little for the device"),
+        pytest.param({0x40A1: 180, 0x409A: 180, 0x40A0: 180}, 180, id="idle"),
+        pytest.param(
+            {0x40A5: 500, 0x40A1: 65436, 0x409B: 100, 0x4099: 400, 0x40A0: 500},
+            400,
+            id="idle with sun",
+        ),
+        pytest.param(
+            {0x406D: 300, 0x409D: 150, 0x409C: 80, 0x40A1: 65456, 0x40A0: 300},
+            150,
+            id="discharging, and some is exported",
+        ),
+        pytest.param(
+            {0x406D: 300, 0x409D: 230, 0x40A1: 40, 0x40A0: 300},
+            270,
+            id="discharging, and the grid gives too little for its flow",
+        ),
+        pytest.param(
+            {
+                0x406D: 64636,
+                0x40A5: 1200,
+                0x4099: 80,
+                0x409B: 150,
+                0x409E: 970,
+                0x40A1: 65386,
+                0x40A0: 300,
+            },
+            80,
+            id="charging from the sun",
+        ),
+        pytest.param(
+            {0x406D: 62836, 0x409A: 330, 0x409F: 2770, 0x40A1: 3100, 0x40A0: 400},
+            330,
+            id="charging from the grid",
+        ),
+        pytest.param({0x40A5: 100, 0x40A1: 65236}, 0, id="never negative"),
+    ],
+)
+def test_power_of_the_house(values: dict[int, int], house: int) -> None:
+    """Neither what the inverter uses nor what is exported counts as the house."""
+    data = decode_high(registers(Bucket.HIGH, values))
+    assert data.load_power == house
 
 
 def test_medium_bucket() -> None:

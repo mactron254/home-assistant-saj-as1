@@ -99,7 +99,7 @@ def test_last_good_values(records: list[Record]) -> None:
     assert high.battery_power == high.battery_to_load_power == 400
     assert high.grid_power == high.grid_to_load_power == 215
     assert (high.pv_power, high.pv_to_grid_power) == (307, 0)
-    assert high.load_power == 922
+    assert high.load_power == high.reported_load_power == 922
 
     medium = decode_medium(raw)
     assert (medium.working_mode, medium.error_count) == (2, 7)

@@ -62,8 +62,11 @@ REGISTERS: dict[int, int] = {
     0x406F: 6400,  # battery_soc, in hundredths
     0x409A: 11,  # grid_to_load_power
     0x409B: 700,  # pv_to_grid_power
+    0x409C: 14,  # battery_to_grid_power
     0x409D: 13,  # battery_to_load_power
-    0x40A0: 800,  # load_power
+    0x409E: 1500,  # pv_to_battery_power
+    0x409F: 27,  # grid_to_battery_power
+    0x40A0: 790,  # reported_load_power. The house uses 800.
     0x40A1: 0x10000 - 700,  # grid_power
     0x40A5: 3000,  # pv_power
     # Status.

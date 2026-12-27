@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-27
+
+### Fixed
+
+- The power of the house was wrong, because the value that the device gives is. It was 0 W whenever the house used little, and too high while the battery was charging or discharging. It is worked out from the other powers of the same reading now. The value of the device is still in the diagnostics, as `reported_load_power`. The energy used by the house has not changed.
+
 ## [0.2.0] - 2026-12-26
 
 First published version. 0.1.0 was only used for the tests on one Home Assistant, which has run it since 2026-12-23.
@@ -33,5 +39,6 @@ First published version. 0.1.0 was only used for the tests on one Home Assistant
 - Diagnostics without the address, the serial number or the product code.
 - English and Spanish translations.
 
-[Unreleased]: https://github.com/mactron254/home-assistant-saj-as1/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/mactron254/home-assistant-saj-as1/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/mactron254/home-assistant-saj-as1/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/mactron254/home-assistant-saj-as1/releases/tag/v0.2.0
