@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Documentation
+
+- The slots have been changed on a real battery, with `saj_as1.set_slot` and `saj_as1.set_slots`, also from an automation, and SAJ's app showed the same afterwards. Changing the mode, and saving from the card, have still only been tried with a simulated device.
+- What the battery does outside its slots in the time of use mode, and what SAJ's app does when it saves or removes slots.
+
 ## [0.2.1] - 2026-12-27
 
 ### Fixed

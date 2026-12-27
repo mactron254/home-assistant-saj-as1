@@ -9,7 +9,7 @@ La AS1 es una batería doméstica con su propio inversor, pensada para añadirla
 - **Cambia el modo y las franjas horarias** de carga y descarga, desde una tarjeta para tus paneles o con automatizaciones.
 
 > [!IMPORTANT]
-> **Versión de prueba.** Funciona en un Home Assistant de verdad desde diciembre de 2026, pero con una sola batería de un módulo. Con varias baterías o varios módulos solo se ha probado con un equipo simulado. **Cambiar el modo y las franjas también:** la primera vez, comprueba el resultado en la aplicación de SAJ.
+> **Versión de prueba.** Funciona en un Home Assistant de verdad desde diciembre de 2026, pero con una sola batería de un módulo. Con varias baterías o varios módulos solo se ha probado con un equipo simulado. Las franjas ya se han cambiado en una batería de verdad. **Cambiar el modo desde Home Assistant, todavía no:** la primera vez, comprueba el resultado en la aplicación de SAJ.
 
 > [!WARNING]
 > **No la uses a la vez que [`saj_as1_modbus`](https://github.com/mactron254/home-assistant-saj-as1-modbus) con el mismo AIO3.** Cada una abre su propia conexión, y el AIO3 no lleva bien dos a la vez. Deshabilita antes la entrada de la integración anterior: su historial se conserva. Si las dos están activas, Home Assistant te avisará en *Reparaciones*.
@@ -27,7 +27,7 @@ La AS1 es una batería doméstica con su propio inversor, pensada para añadirla
 
 | Equipo | Funciona |
 | --- | --- |
-| SAJ [AS1-3KS-5.1](https://img.saj-electric.com/file/AS1-3KS-5.1-20220602051443921.pdf) (3 kW, 5,1 kWh) con el stick **AIO3** | Sí. Es el equipo con el que se han probado las lecturas |
+| SAJ [AS1-3KS-5.1](https://img.saj-electric.com/file/AS1-3KS-5.1-20220602051443921.pdf) (3 kW, 5,1 kWh) con el stick **AIO3** | Sí. Es el equipo con el que se han probado las lecturas y los cambios de franjas |
 | Otros modelos de la serie AS1 con el AIO3 | Debería, pero no se ha probado |
 | Serie AS1 con otro stick o por cable | No se ha probado |
 | Otros equipos de SAJ, como los inversores solares o los híbridos | No. La integración lo comprueba y los rechaza |
@@ -201,7 +201,9 @@ La batería trabaja en uno de estos modos:
 
 Una **franja** es un rato en el que la batería carga o descarga. Tiene inicio, fin, días de la semana y potencia. Puedes tener hasta 7 de carga y 7 de descarga, o ninguna.
 
-**La batería solo sigue sus franjas en el modo Por horario.** Cambiar una franja nunca cambia el modo.
+**La batería solo sigue sus franjas en el modo Por horario.** Cambiar una franja aquí nunca cambia el modo.
+
+**En el modo Por horario y fuera de las franjas, la batería se queda parada:** no carga ni con el sol que sobra, que se va a la red. Se ha visto en una batería, durante unos minutos. Si tienes paneles, vuelve a **Autoconsumo** cuando acabe la franja, como en [este ejemplo](#cargar-de-madrugada).
 
 ### La tarjeta
 
@@ -237,6 +239,13 @@ La integración lee primero lo que tiene la batería, escribe solo lo que cambia
 - Si algo falla, verás un error que dice qué ha pasado. Una franja que se estaba cambiando puede haberse quedado sin usar. Vuelve a guardar para terminar el cambio.
 - Si alguien ha cambiado los ajustes desde la aplicación de SAJ mientras editabas la tarjeta, no se guarda nada y te avisa.
 - Los cambios hechos en la aplicación de SAJ tardan hasta 5 minutos en verse aquí.
+
+### Si también usas la aplicación de SAJ
+
+Esto es lo que hizo la aplicación (Elekeeper) en las pruebas con una batería de verdad:
+
+- **Al guardar franjas, pone la batería en el modo Por horario.** Si la quieres en **Autoconsumo**, vuelve a elegirlo después.
+- **Al quitar una franja que no era la última, quitó la que no era.** En la pantalla parecía bien, pero la batería se quedó con la que se había quitado y sin la siguiente. Se vio una vez. Después de quitar una, cierra la aplicación, ábrela de nuevo y comprueba lo que ha quedado.
 
 ### Acciones para automatizaciones
 
@@ -581,7 +590,7 @@ Para volver a usarla con las mismas horas, basta con `enabled: true`.
 
 ## Limitaciones conocidas
 
-- **Cambiar el modo y las franjas solo se ha probado con un equipo simulado.** Comprueba los primeros cambios en la aplicación de SAJ.
+- **Cambiar el modo desde Home Assistant solo se ha probado con un equipo simulado.** Guardar desde la tarjeta también. Las franjas se han cambiado en una batería de verdad con las acciones `set_slot` y `set_slots`. Comprueba tus primeros cambios en la aplicación de SAJ.
 - **Solo cambia el modo y las franjas.** La carga mínima, la reserva y los demás ajustes se cambian en la aplicación de SAJ.
 - **El mantenimiento manual no se puede elegir.** Si la batería está en él, la entidad lo muestra, y puedes sacarla de ahí eligiendo otro modo.
 - **La potencia de las franjas es la de una AS1 de 3 kW.** La batería guarda un porcentaje, así que en un modelo de otra potencia los vatios no serían los de verdad.

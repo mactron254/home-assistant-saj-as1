@@ -2,7 +2,7 @@
 
 What is known about a SAJ AS1 behind its AIO3 stick, and why `custom_components/saj_as1/api` reads it and writes to it the way it does. It is for whoever changes that code. To use the integration, see the [README](../README.md).
 
-The addresses, types and scales come from two sources that were compared with each other: SAJ's protocol document and the [`saj_as1_modbus`](https://github.com/mactron254/home-assistant-saj-as1-modbus) integration (v1.0.2), which includes it. The behaviour comes from four 30-minute runs against a real device, which only read. [What is written](#changing-the-settings) has not been tried with a real one yet.
+The addresses, types and scales come from two sources that were compared with each other: SAJ's protocol document and the [`saj_as1_modbus`](https://github.com/mactron254/home-assistant-saj-as1-modbus) integration (v1.0.2), which includes it. The behaviour comes from four 30-minute runs against a real device, which only read. [What is written](#changing-the-settings) has been tried with a real one for the slots, but not for the user mode.
 
 ## The `api` package
 
@@ -35,7 +35,7 @@ There is a pause of 0.3 s between blocks. The link is dropped after each poll, b
 
 Two requests are longer than in the runs, to get more without asking more often: `0x3371` was ×1, and `0x40BF`×80 was `0x40C5`×74. The real device answers both.
 
-`0x3604`×44 has all the slots. **It has not been tried with a real device.** Before it there were two requests, `0x3608` and `0x361D`, so now there is one less per poll. If the device refuses it or does not answer it in two polls in a row, right after it has answered with the user mode, the client asks in another way from then on, until the entry is loaded again:
+`0x3604`×44 has all the slots. The real device answers it in one request. Before it there were two requests, `0x3608` and `0x361D`, so now there is one less per poll. If the device refuses it or does not answer it in two polls in a row, right after it has answered with the user mode, the client asks in another way from then on, until the entry is loaded again:
 
 1. `0x3604`×44.
 2. `0x3604`×2, `0x3606`×21 and `0x361B`×21.
@@ -87,7 +87,7 @@ After each step from 4 to 7 it reads everything again, and only goes on if the d
 | Before reading it back | 5 s without a link |
 | If the device holds something else | It is read once more, 5 s later |
 
-That takes about 10 s for one register, and from 15 to 25 s for a new slot, with the simulated device. The times are the ones of `saj_as1_modbus`, which arrived at them with a real device.
+That takes about 10 s for one register, and from 15 to 25 s for a new slot, with the simulated device. The real one took 8 s to take a slot out of use, and 25 s to replace a slot and take two more out of use. It accepted every write at the first attempt. The times are the ones of `saj_as1_modbus`, which arrived at them with a real device.
 
 If it fails after starting to write, it stops there and does not try to undo it. What was read last is shown, or nothing until the next poll if there was no answer. Asking for the same change again puts it right.
 
@@ -279,6 +279,10 @@ There is room for 7 charge slots and 7 discharge slots. The device follows them 
 - **Days:** bit 0 is Monday and bit 6 is Sunday, as compared with the schedule in SAJ's app.
 - **Power:** a percentage of the rated power, from 0 to 100. The integration shows it in W, with the 3000 W of the AS1-3KS-5.1, so a step is 30 W. It is not known what the device does with 0.
 - **A slot that is not in use keeps its times, its days and its power.** So removing one here only clears its bit.
+- **Outside its slots, in the time of use mode, the device does nothing.** The battery stayed at 0 W and `working_mode` at 1 for about 4 minutes, with some 350 W of sun going out to the grid. Back in self-consumption, it was still like that half a minute after the mode was read, and then it started to charge.
+- **Being in a charge slot was not enough to charge from the grid.** In the time of use mode, inside a slot of 2790 W and at 17 %, it only took the sun during the 5 minutes at most that it was watched. The reason is not known.
+- **SAJ's app sets the user mode to 2 when it saves slots.** It has no holes in its list: when the second of three was removed, it showed the third one as the second. But in the device only the bit of the third one had been cleared, and the registers of the second one were the same as before. So the slot that had been removed was still in use. After opening the app again, it showed that too. Seen once.
+- **It is not known how SAJ's app shows slots in use with a hole between them,** which is what removing one here can leave.
 - **It is not known what the device does with slots that overlap** or that cross midnight. Here none can be saved. The ones that SAJ's app may have saved are shown as they are, and do not get in the way of other changes.
 
 ### LOW
@@ -415,7 +419,7 @@ The fields marked with ⚠ differ from `saj_as1_modbus` or have a doubtful meani
 - **No real fault has been seen.** See [Faults](#faults).
 - **`error_count` does not count the active errors.** It had the same value, other than 0, in every reading, also with every fault word at 0. It has no entity and is only in the diagnostics.
 - **The power limits are returned as they are.** `saj_as1_modbus` turns 0 and anything above 100 into 100.
-- **Writing has not been tried with a real device by this code.** The timing comes from `saj_as1_modbus`, which writes the user mode and the two power limits. See [Changing the settings](#changing-the-settings).
+- **Writing the user mode has not been tried with a real device by this code.** The slots have, with the actions and from an automation. The timing comes from `saj_as1_modbus`, which writes the user mode and the two power limits. See [Changing the settings](#changing-the-settings).
 
 ## Homes with three phases
 
